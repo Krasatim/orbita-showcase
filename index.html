@@ -1,0 +1,1541 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#52697b"><title>ОРБИТА — технологии для вашей задачи</title><style>:root{font:16px/1.55 Arial,sans-serif;color:#52697b;background:#f3f7f9;--cyan:#00add7;--ink:#52697b}*{box-sizing:border-box}body{margin:0}header{display:flex;justify-content:space-between;align-items:center;background:white;padding:22px max(6vw,20px);border-bottom:1px solid #dce6eb}a{color:inherit;text-decoration:none}.brand{display:flex;gap:14px;align-items:center;font-size:25px;font-weight:800}.brand img{width:50px;height:50px;object-fit:contain}.brand small{display:block;font-size:11px;letter-spacing:.08em;font-weight:400}main{max-width:1100px;margin:auto;padding:46px 24px;min-height:80vh}h1{font-size:clamp(30px,4vw,51px);line-height:1.12;letter-spacing:-.025em;margin:16px 0 24px}h2{font-size:25px;line-height:1.25}h3{margin:6px 0}p{max-width:800px}.eyebrow{color:#0088aa;font-size:12px;font-weight:800;letter-spacing:.12em}.hero{background:var(--ink);color:white;border-radius:30px;padding:40px;border-left:7px solid var(--cyan);margin-bottom:28px}.hero p{color:#d9e8ed}.hero .eyebrow{color:#55d7f4}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}.card,.panel{padding:28px;background:white;border-radius:24px;margin-bottom:20px;border:1px solid #e3ebef}.card h2{margin:0 0 12px}.muted,small{color:#7a909e}.tag{display:inline-block;font-size:12px;background:#e5f5f9;border-radius:30px;padding:5px 12px;margin:0 4px 8px 0}.pending{background:#fff1d6;color:#88631c}button,.button{display:inline-block;cursor:pointer;background:var(--cyan);color:white;border:0;border-radius:12px;padding:13px 20px;font-size:15px;font-weight:700;line-height:1.4}button:disabled{opacity:.5;cursor:wait}.secondary{background:#e8f0f4;color:var(--ink)}.danger{background:#fae7e6;color:#8c3333}.actions{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0 0}label{display:block;margin:16px 0;font-size:14px;font-weight:600}input,textarea,select{width:100%;display:block;margin-top:6px;background:#f7f9fb;border:1px solid #cbd9e0;border-radius:10px;padding:12px;font:inherit;color:#344e60}textarea{min-height:95px;resize:vertical}label.check{display:flex;align-items:flex-start;gap:10px;font-weight:400}input[type=checkbox]{width:19px;height:19px;flex-shrink:0;margin:2px 0}.notice{padding:14px 18px;border-radius:12px;background:#e4f1f6;margin:18px 0}.error{color:#9b2929;background:#fff0ef;padding:12px;border-radius:10px;margin:12px 0}.message{padding:17px;border-radius:14px;background:#eef4f7;margin:12px 0;white-space:pre-wrap;overflow-wrap:anywhere}.message.seller,.message.operator{background:#e1f4f8;border-left:3px solid var(--cyan)}.message small{display:block;margin-bottom:7px}details summary{cursor:pointer;font-weight:700}.ticket{display:block;padding:16px;border:1px solid #dbe6ec;border-radius:12px;margin:10px 0}.ticket:hover{background:#f4f9fb}.split{display:grid;grid-template-columns:1fr 1fr;gap:20px}dl{display:grid;grid-template-columns:145px 1fr;gap:12px}dt{color:#81939f}dd{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}.empty{padding:30px;text-align:center;background:#eaf1f5;border-radius:20px}footer{padding:25px 6vw;background:white;font-size:13px}footer span{float:right}.copy-status{font-size:13px;color:#00829f}.visually-hidden{position:absolute;left:-9999px}button:focus-visible,a:focus-visible{outline:3px solid #1590b5;outline-offset:4px}@media(max-width:650px){.grid,.split{grid-template-columns:1fr}header{padding:15px}.brand{font-size:20px}.brand small{font-size:9px}header>a:last-child{font-size:12px}main{padding:28px 16px}.hero{padding:26px}.panel,.card{padding:21px}footer span{float:none;display:block;margin-top:8px}dl{grid-template-columns:1fr;gap:3px}dd{margin-bottom:12px}}
+</style><style>:root{font-family:'Segoe UI',Arial,sans-serif;color:#52697b;background:#f4f8fa;--cyan:#00add7;--ink:#52697b}body{font-size:15px}main{max-width:1330px;padding:42px 30px 70px;min-height:75vh}header{padding:18px max(calc((100vw - 1320px)/2),28px);gap:25px;align-items:center}header nav{display:flex;align-items:center;gap:21px;margin-left:auto;font-size:13px;font-weight:600;white-space:nowrap}header nav a:hover,footer a:hover{color:#0089aa}header nav span{color:#81949f;font-size:11px}.brand{font-size:25px;letter-spacing:.025em;flex-shrink:0}.brand img{width:51px;height:34px}.brand small{font-size:9px;letter-spacing:.055em}.button,button{font:600 14px/1.45 'Segoe UI',Arial,sans-serif;transition:background .15s,transform .15s}.button:hover,button:hover{filter:brightness(.97)}.compact{padding:10px 15px;font-size:12px}h1{font-size:clamp(30px,4vw,52px);line-height:1.12;font-weight:700;max-width:1000px}h2{font-size:23px;letter-spacing:-.02em}h3{font-size:17px}p{overflow-wrap:anywhere}.hero{padding:42px 48px;border-radius:28px;border-left-width:6px;margin-bottom:28px}.hero h1{max-width:850px;margin-top:14px}.hero .tag{background:#ffffff1a;color:white}.home-hero h1{max-width:720px}.home-hero p{max-width:680px;font-size:17px;margin-bottom:25px}.home-hero .catalog-search{max-width:820px;margin-bottom:0}.catalog-search{display:flex;gap:10px;margin:18px 0 30px}.catalog-search input{margin:0;background:white;min-width:0;border-color:#d6e3e8}.catalog-search button{flex-shrink:0}.grid{gap:22px}.grid>.panel{margin-bottom:0}.panel,.card{border:1px solid #e2ebf0;box-shadow:0 4px 16px #47627803;border-radius:22px;padding:26px}.panel p:last-child{margin-bottom:0}.card{margin-bottom:0}.catalog-layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:28px;align-items:start}.catalog-filters{padding:20px;position:sticky;top:20px}.catalog-filters label{margin:0 0 16px;font-size:12px}.catalog-filters select{font-size:13px;padding:10px;background:#f5f8fa}.catalog-filters button{font-size:12px;padding:10px 12px}.catalog-layout .grid{grid-template-columns:repeat(2,minmax(0,1fr))}.catalog-card{display:flex;flex-direction:column;padding:23px;min-width:0}.catalog-card h2{font-size:20px;line-height:1.25;margin:14px 0 10px}.catalog-card h2 a:hover{color:#009bc3}.catalog-card>p{color:#768c9b;font-size:14px;flex-grow:1;margin:0 0 17px}.catalog-card>small{margin-top:16px}.catalog-card>.button{align-self:flex-start;margin-top:15px}.catalog-art{height:104px;border-radius:15px;background:linear-gradient(120deg,#e6f0f4,#dceaf0);color:#00acd6;display:flex;justify-content:space-between;align-items:center;padding:24px}.catalog-art .tag{font-size:10px;color:#52697b;background:#ffffffc9}.catalog-tools{gap:7px;margin-top:15px;flex-wrap:wrap}.catalog-tools button{font-size:11px;padding:9px 11px;flex:1}.catalog-tools button[aria-pressed=true]{background:#d8f2f8;color:#007b9c}#featured-catalog{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:22px}#featured-catalog>.button{grid-column:1/-1;justify-self:start}.catalog-layout .actions{margin-top:0;justify-content:space-between;min-height:44px}#catalog-count{margin:8px 0;font-size:13px}.spec-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.spec{padding:15px;border-radius:15px;background:#f4f8fa;min-width:0}.spec h3{font-size:12px;color:#8598a5;letter-spacing:0;font-weight:600}.spec strong{font-size:22px;color:#52697b;line-height:1.2}.spec p.muted{font-size:12px}.table-scroll{overflow-x:auto;background:white;border-radius:18px;margin-bottom:26px}.compare-table{border-collapse:collapse;width:100%;min-width:700px;font-size:13px}.compare-table td,.compare-table th{padding:19px;text-align:left;vertical-align:top;border-bottom:1px solid #e4edf1;min-width:160px;max-width:330px}.compare-table thead{background:#e3eef3}.compare-table tbody th{color:#7c929f;font-weight:600}.breadcrumb,.back{display:block;font-size:13px;margin-bottom:22px;color:#7b909e}.page-head{display:flex;align-items:center;justify-content:space-between;gap:20px}.page-head h1{margin-bottom:22px}.page-head .button{flex-shrink:0}.compact-panel{padding:20px}.compact-panel p{margin:8px 0}.private-link{font-size:13px;margin:16px 0 28px;background:#e7f1f5}.private-link p{margin:4px 0 12px}.private-link .copy-status{margin-left:12px}.journey{display:flex;gap:10px;flex-wrap:wrap;font-size:12px;margin:23px 0}.journey span{padding:9px 13px;background:#e6eef2;border-radius:30px;color:#7a909e}.journey .active{background:#d7f3f9;color:#0089a9}.ticket{display:flex;justify-content:space-between;align-items:center;background:white;padding:20px;margin-bottom:12px}.ticket p{margin:7px 0 0;color:#7b909e;font-size:13px}.ticket h3{margin-top:7px}details.panel summary{font-size:18px;list-style-position:outside;margin-left:15px;padding:3px 0}details.panel[open] summary{margin-bottom:22px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin:10px 0 24px}.stats>div{display:flex;align-items:center;gap:14px;padding:23px;background:white;border-radius:18px;border:1px solid #e3ecf0}.stats strong{font-size:31px;color:#00a6ce}.stats span{font-size:13px}.inline-label{max-width:270px}.request-layout{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(230px,1fr);gap:24px;align-items:start}.conversation-layout{display:grid;grid-template-columns:minmax(0,2fr) minmax(220px,1fr);gap:26px;align-items:start}.conversation-layout aside{padding-top:55px}.steps{padding-left:20px;color:#748a99}.steps li{padding-left:5px;margin:17px 0}.message{font-size:14px;padding:20px}.message small{font-size:11px}.notice{border-left:3px solid #00add7;font-size:14px;background:#e7f1f5}.notice p{margin:8px 0}fieldset{border:1px solid #d8e4eb;padding:16px 20px;border-radius:14px;margin:20px 0}legend{padding:0 8px;font-weight:600;font-size:14px}.check{font-size:13px;line-height:1.5}textarea{min-height:90px}label{font-size:13px}input:focus,textarea:focus,select:focus{outline:2px solid #00add750;border-color:#00a4cf}.small{font-size:12px}.narrow{max-width:650px}#preview-area{margin-top:24px}#workspace-section{margin-top:25px}#workspace-section form{max-width:850px}#workspace-section h3{margin:25px 0 10px}#workspace-project-form>label textarea{min-height:70px}#workspace-estimate{background:#e4f4f8;padding:15px;border-radius:12px;font-weight:600}#workspace-terms-body>dl{font-size:13px}#workspace-terms-form{border-top:1px solid #dce7ec;margin-top:25px}#workspace-terms-form textarea{min-height:58px}#workspace-terms-download{margin:15px 0;background:#e8f0f4;color:#52697b}#workspace-project-status{color:#0089a9}.skip{position:absolute;left:-9999px}.skip:focus{left:15px;top:10px;background:white;padding:10px;z-index:20}footer{padding:35px max(calc((100vw - 1260px)/2),30px);display:flex;flex-wrap:wrap;gap:30px;justify-content:space-between;border-top:1px solid #dfebef}footer p{margin:6px 0}footer nav{display:flex;gap:20px;flex-wrap:wrap;align-items:center;font-size:12px}footer>small{flex-basis:100%;font-size:11px}#toast{position:fixed;bottom:25px;left:50%;transform:translate(-50%,20px);padding:14px 24px;border-radius:14px;background:#344e60;color:white;max-width:min(90vw,650px);opacity:0;pointer-events:none;transition:.2s;z-index:100;font-size:13px}#toast.visible{opacity:1;transform:translate(-50%,0)}[hidden]{display:none!important}#error{margin:20px 0}#workspace-terms-body details section{padding:15px;border-top:1px solid #dce7ec}
+@media(max-width:1050px){header{flex-wrap:wrap;gap:15px;padding:16px 25px}header nav{order:3;flex-basis:100%;justify-content:center;margin:0;gap:30px}header>.button{margin-left:auto}.spec-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.catalog-layout{grid-template-columns:190px minmax(0,1fr);gap:20px}#featured-catalog{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){main{padding:26px 16px 45px}header{padding:16px;gap:10px}.brand{font-size:21px}.brand img{width:43px;height:29px}.brand small{font-size:8px}header>.button{font-size:10px;padding:10px}.brand span{max-width:190px}header nav{font-size:11px;gap:13px;justify-content:space-between;overflow-x:auto}header nav a:last-child{font-size:11px}.hero{padding:27px 24px;border-radius:23px}.home-hero h1{font-size:36px}.hero p{font-size:15px}.catalog-search{flex-wrap:wrap;gap:10px}.catalog-search input{flex-basis:100%}.catalog-search button{width:100%}.catalog-layout{grid-template-columns:1fr}.catalog-filters{position:static;display:grid;grid-template-columns:1fr 1fr;gap:10px 12px;padding:16px;margin-bottom:0}.catalog-filters label{margin:0;font-size:11px}.catalog-filters select{font-size:12px;max-width:100%;padding:9px}.catalog-filters button{align-self:end}.catalog-layout .grid,#featured-catalog,.grid,.split{grid-template-columns:1fr}.catalog-card{padding:22px}.catalog-art{height:87px}.spec-grid{grid-template-columns:1fr 1fr}.spec{padding:13px}.spec strong{font-size:19px}.spec p{font-size:12px}.panel{padding:22px}.page-head{align-items:flex-start;flex-wrap:wrap;gap:5px}.page-head>.button{margin-bottom:20px}.stats{gap:8px}.stats>div{padding:15px 11px;display:block}.stats strong{display:block;font-size:25px}.stats span{font-size:11px;line-height:1.3}.request-layout,.conversation-layout{grid-template-columns:1fr}.conversation-layout aside{padding:0;order:-1}.conversation-layout aside .panel{margin-bottom:0}.request-layout>aside{order:-1}.request-layout .steps{font-size:12px}.steps li{margin:8px 0}dl{grid-template-columns:1fr;gap:3px}dd{margin-bottom:13px}footer{padding:25px 20px;gap:20px}footer nav{gap:14px}.journey{gap:6px}.journey span{padding:7px 9px;font-size:10px}details.panel summary{font-size:17px}.private-link{padding:14px}.private-link p{font-size:12px}}
+
+/* Shared typography and geometry of the public showcase. */
+:root{--ink:#294755;--accent:#00768e}
+header .brand img{width:143px;height:51px;object-fit:contain}
+.rada-home{position:relative;isolation:isolate;background:#fff;border-top:3px solid #28bad4;padding:clamp(24px,4vw,56px);overflow:hidden}
+.rada-home h1{font-size:clamp(34px,4.1vw,62px);font-weight:500;line-height:1.06;letter-spacing:-.05em;color:#264657;margin:15px 0 29px}
+.rada-home h1 span{color:#007c98}
+.rada-sail,.rada-sail:after{position:absolute;inset:0 0 0 auto;width:30%;clip-path:polygon(100% 0,100% 100%,0 100%);background:#e4f5f8;z-index:-1}
+.rada-sail:after{content:"";width:55%;background:#ccecf1}
+.rada-home .catalog-search{max-width:900px;margin:0;border-left:4px solid #15aac5;background:#f2f7f8;padding:7px;border-radius:5px}
+.task-picks,.hero-links,.section-line,.entry-pair{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.task-picks{margin-top:12px}.task-picks a{font-size:14px;background:#eaf3f5;padding:5px 11px;color:#245966}.task-picks a:hover,.section-line a:hover{text-decoration:underline}
+.section-line{justify-content:space-between;margin:28px 0 12px}.section-line h2{margin:0}.section-line a,.entry-pair a{font-weight:700}
+.catalog-card,.panel,.card{border-radius:9px}.catalog-art{position:relative;overflow:hidden;border-radius:5px;background:#466777;color:#dbf4f7}.catalog-art:before{content:"";position:absolute;inset:0 0 0 auto;width:35%;background:#7398a7;clip-path:polygon(60% 0,100% 0,100% 100%,0 100%)}.catalog-art>*{position:relative}.catalog-art.art-water-filter{background:#176d77}.catalog-art.art-light-structure{background:#535f77}.catalog-art.art-vibration{background:#416875}
+.hero.product-hero{padding:clamp(20px,3vw,38px);border-radius:8px;background:#354f60}.product-hero h1{max-width:1000px;font-size:clamp(30px,3.5vw,47px);margin:10px 0}.hero-links{margin-top:15px}.hero-links a{color:white;font-weight:700;padding:7px 0;border-bottom:1px solid #76d9e6}
+.entry-pair,.first-layout{margin:24px 0;display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}.entry-pair article{padding:24px;background:white;border-top:3px solid #42aabe}.entry-pair h2{margin:0}.first-layout .panel{margin:0}.first-layout li{padding:0 0 12px 6px}.first-intro{margin-top:20px}
+.saved-layout{grid-template-columns:1fr}.saved-layout .catalog-filters{position:static;display:flex;flex-wrap:wrap;gap:10px}.saved-layout .catalog-filters label{min-width:132px;flex:1}
+@media(max-width:720px){header .brand img{width:114px;height:39px}.rada-home{padding:22px 16px}.entry-pair,.first-layout{grid-template-columns:1fr}.saved-layout .catalog-filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.saved-layout .catalog-filters label{min-width:0}.task-picks{gap:5px}.task-picks a{font-size:12px}.hero-links{gap:9px}.section-line h2{font-size:22px}}
+
+/* New defense polish: quick chips, 3-level disclosure, SLA pills, jury 1-tap demo */
+.quick-chips{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0 18px}
+.quick-chip{font-size:13px;padding:6px 12px;border-radius:999px}
+.level-badge{background:#e7f2fc;color:#005ead;font-weight:600}
+.level-note{border-left:3px solid #007bd9}
+.copy-summary-btn{margin-left:auto}
+.sla-pill{background:#eef4fa;color:#2a3748;font-size:12px}
+.sla-pill.sla-ok{background:#e8f7ee;color:#146c38}
+.sla-pill.sla-warn{background:#fef3e2;color:#9a4d00}
+.jury-fast-box{background:#eaf4fd;border:1.5px solid #007bd9;margin-bottom:16px}
+.metrics-row{margin-top:10px}
+@media (max-width: 640px){
+  .quick-chips{gap:6px}
+  .copy-summary-btn{margin-left:0;width:100%}
+  .jury-fast-box button{width:100%}
+}
+</style><style>.need-entry{display:flex;gap:25px;align-items:center;justify-content:space-between;margin:32px 0;padding:30px;border:1px solid #b9e4ee;background:#e6f3f7;border-radius:22px}.need-entry h2{margin:8px 0}.need-entry p{margin:7px 0;color:#728998}.need-entry>.button{flex-shrink:0}.example-teaser{margin:30px 0}.example-offer{border-top:4px solid #00add7}.example-comparison{margin:30px 0}.example-process{margin:28px 0}.example-steps{list-style:none;counter-reset:example;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px}.example-steps li{counter-increment:example;min-width:0}.example-steps li:before{content:counter(example,decimal-leading-zero);display:block;color:#00add7;font-size:29px;font-weight:700;margin:8px 0 16px}.example-steps h3{font-size:15px;min-height:45px}.example-steps p{font-size:13px;color:#778d9c}.example-check p,.example-check li{font-size:14px}.example-check ul{padding-left:20px}.example-check li{margin-bottom:12px}.example-actions{margin-top:30px}.suggestion-choices{max-height:420px;overflow:auto;background:#f4f8fa;border-radius:15px;padding:10px 20px;margin:20px 0}.suggestion-choices label{padding:12px 0;border-bottom:1px solid #e0eaf0}.suggestion-choices small{display:block;margin-top:5px}#my-demands{margin-bottom:30px}#demand-suggestions>.empty{grid-column:1/-1}#demand-suggestions h2{font-size:20px}#operator-demands{margin-bottom:35px}.example-hero h1{max-width:850px}@media(max-width:950px){.example-steps{grid-template-columns:repeat(2,minmax(0,1fr))}.example-steps h3{min-height:0}}@media(max-width:700px){.need-entry{display:block;padding:24px}.need-entry>.button{margin-top:16px}.example-steps{grid-template-columns:1fr;gap:10px}.example-steps li{padding-left:45px;position:relative}.example-steps li:before{position:absolute;left:0;top:0;font-size:23px;margin-top:0}.example-steps h3{margin-top:3px}.example-steps p{font-size:14px}.example-comparison{gap:15px}.example-check{gap:16px}}
+</style></head>
+<body><aside style="padding:12px;background:#c7eafb">Автономная проверка в одном браузере · <a href="#/start">Правообладатель</a> · <a href="#/catalog">Заказчик</a> · <a href="#/admin/offline-operator">Оператор</a></aside><a class="skip" href="#app">К содержимому</a><header><a href="#/" class="brand"><img src="data:image/png;base64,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" alt="ОРБИТА — продукция и технологии"></a><nav aria-label="Основная навигация"><a href="#/catalog">Каталог</a><a href="#/favorites">Избранное <span id="fav-count">0</span></a><a href="#/requests">Мои обращения <span id="req-count">0</span></a><a href="#/account">Мой кабинет</a></nav><a class="button compact" href="#/start">Разместить разработку</a></header><main id="app" tabindex="-1"></main><footer><div><strong>ОРБИТА</strong><p>Промышленные решения для вашей задачи.</p></div><nav><a href="#/first-sale">Первая продажа</a><a href="#/example">От РИДа к предложению</a><a href="#/need">Описать задачу</a><a href="#/guide">Как внедрить разработку</a><a href="#/rights">Расчёт лицензии</a><a href="#/calculator">Экономика внедрения</a><a href="#/about">О сервисе и данных</a></nav><small>Аврора · Не публикуйте закрытые сведения и персональные данные.</small></footer><div id="toast" role="status" aria-live="polite"></div><script>const OFFLINE_SEEDS=[
+  {
+    "id": "heat-shield",
+    "code": "МТ-01",
+    "kind": "Материал",
+    "title": "Защитить оборудование от нагрева",
+    "name": "Защитное термостойкое покрытие для промышленного оборудования",
+    "desc": "Покрытие для металлических деталей, работающих при нагреве. Возможность применения зависит от материала поверхности и условий эксплуатации.",
+    "industry": [
+      "Машиностроение",
+      "Энергетика"
+    ],
+    "tasks": [
+      "Защита от нагрева"
+    ],
+    "actions": [
+      "buy",
+      "consult",
+      "license",
+      "adapt"
+    ],
+    "readiness": "Условный пример",
+    "color": "#00aed8",
+    "art": "layers",
+    "keywords": "тепло жар термо температура огонь перегрев печь горячий изоляция защита нагрев",
+    "specs": [
+      [
+        "Рабочая температура",
+        "До +250 °C",
+        "Вымышленный показатель. Режим и длительность нагрева требуют уточнения."
+      ],
+      [
+        "Толщина покрытия",
+        "0,1–0,3 мм",
+        "Условное значение для демонстрации карточки."
+      ],
+      [
+        "Материал поверхности",
+        "Металл",
+        "Совместимость с конкретным материалом проверяют отдельно."
+      ],
+      [
+        "Способ нанесения",
+        "Распыление или кисть",
+        "Условное описание. Способ зависит от детали и подготовки поверхности."
+      ]
+    ],
+    "uses": [
+      "Корпуса и кожухи промышленного оборудования",
+      "Металлические детали производственных установок"
+    ],
+    "limits": "Применение, допустимый нагрев и срок службы требуют проверки. До промышленного использования проводят испытания на подходящем материале и в заданных условиях.",
+    "maker": "Условное предприятие «ТехноМат»",
+    "owner": "Условная компания «Технологические решения»",
+    "need": "Материал поверхности, режим и длительность нагрева, среда и предполагаемое применение.",
+    "process": "Для образца доступны учебные условия. Для партии цену и срок выбирают с изготовителем.",
+    "market": "Специализированное применение",
+    "analog": "Термостойкая эмаль ЭМ-2 и съёмный экран ЭК-1",
+    "offers": [
+      {
+        "maker": "Условное предприятие «ТехноМат»",
+        "price": "8 000 ₽ за один комплект образца, предоплата",
+        "delivery": "10 рабочих дней после оплаты, самовывоз",
+        "unitPrice": 8000,
+        "unit": "комплект образца"
+      },
+      {
+        "maker": "Демо Участок покрытий",
+        "price": "По согласованию после оценки партии",
+        "delivery": "Доставка и срок по согласованию"
+      }
+    ]
+  },
+  {
+    "id": "light-structure",
+    "code": "КМ-02",
+    "kind": "Технология",
+    "title": "Снизить вес конструкции без смены её формы",
+    "name": "Композитная панель КП-Л",
+    "desc": "Лёгкая многослойная панель для корпусов и перегородок. Можно обсудить изготовление образца или передачу технологии.",
+    "industry": [
+      "Транспорт",
+      "Машиностроение"
+    ],
+    "tasks": [
+      "Снизить вес",
+      "Заменить материал"
+    ],
+    "actions": [
+      "license",
+      "adapt",
+      "consult"
+    ],
+    "readiness": "Лабораторный образец",
+    "color": "#61879f",
+    "art": "panel",
+    "keywords": "легкий легкость масса вес композит панель корпус сэндвич углерод транспорт облегчение",
+    "specs": [
+      [
+        "Поверхностная плотность",
+        "3,2 кг/м²",
+        "Условная величина для образца, не готовой детали."
+      ],
+      [
+        "Толщина",
+        "12 мм",
+        "Можно использовать для первичной оценки габаритов."
+      ],
+      [
+        "Размер образца",
+        "500 × 500 мм",
+        "Крупный формат требует отдельной проработки."
+      ]
+    ],
+    "uses": [
+      "Облегчённый кожух транспортного оборудования",
+      "Внутренняя перегородка промышленного корпуса"
+    ],
+    "limits": "Несущая способность и пожарные характеристики не подтверждены. Для ответственных конструкций нужны расчёт и сертификация.",
+    "maker": "Демо Композиты",
+    "owner": "Демо Лаборатория конструкций",
+    "need": "Назначение детали, размеры, нагрузки и требования к материалу.",
+    "process": "Согласование требований, оценка применимости, образец. Условия лицензии обсуждаются отдельно.",
+    "market": "Широкий круг заказчиков"
+  },
+  {
+    "id": "vibration",
+    "code": "ДС-03",
+    "kind": "Изделие",
+    "title": "Замечать вибрацию до остановки оборудования",
+    "name": "Датчик вибрации ДВ-3",
+    "desc": "Компактный измерительный модуль для наблюдения за насосами и приводами. Передаёт значения в существующую систему контроля.",
+    "industry": [
+      "Машиностроение",
+      "Энергетика"
+    ],
+    "tasks": [
+      "Контроль оборудования",
+      "Измерить вибрацию"
+    ],
+    "actions": [
+      "buy",
+      "adapt",
+      "consult"
+    ],
+    "readiness": "Демонстрационный образец",
+    "color": "#668b7e",
+    "art": "sensor",
+    "keywords": "вибрация датчик поломка насос привод мотор измерение контроль диагностика оборудование",
+    "specs": [
+      [
+        "Оси измерения",
+        "3",
+        "Условный модуль для сравнения направлений вибрации."
+      ],
+      [
+        "Интерфейс",
+        "RS-485",
+        "Совместимость с вашей системой нужно проверить."
+      ],
+      [
+        "Питание",
+        "24 В",
+        "Требования к питанию и защите уточняются."
+      ]
+    ],
+    "uses": [
+      "Сравнение вибрации насоса в разных режимах",
+      "Наблюдение за приводом производственной линии"
+    ],
+    "limits": "Порог аварийного состояния определяется отдельно. Датчик сам не диагностирует причину неисправности и не останавливает оборудование.",
+    "maker": "Демо Прибор",
+    "owner": "Демо Измерительные системы",
+    "need": "Тип оборудования, режим работы, точки установки и интерфейс системы.",
+    "process": "Уточнение условий установки, проверка подключения, пилотное измерение. Возможна доработка корпуса.",
+    "market": "Широкий круг заказчиков",
+    "offers": [
+      {
+        "maker": "Демо Прибор",
+        "price": "14 000 ₽ за опытный модуль (учебное предложение)",
+        "delivery": "10 рабочих дней",
+        "unitPrice": 14000,
+        "unit": "модуль (учебное предложение)"
+      }
+    ]
+  },
+  {
+    "id": "water-filter",
+    "code": "МТ-04",
+    "kind": "Материал",
+    "title": "Отделять мелкие частицы из технической воды",
+    "name": "Мембранный модуль МФ-10",
+    "desc": "Фильтрующий элемент для испытаний в оборотном водоснабжении. Помогает оценить разделение частиц при заданном расходе.",
+    "industry": [
+      "Водоподготовка",
+      "Машиностроение"
+    ],
+    "tasks": [
+      "Очистка воды",
+      "Заменить расходный материал"
+    ],
+    "actions": [
+      "buy",
+      "adapt",
+      "consult"
+    ],
+    "readiness": "Образец для испытаний",
+    "color": "#5087b7",
+    "art": "membrane",
+    "keywords": "вода очистка фильтр мембрана частица загрязнение фильтрация жидкость",
+    "specs": [
+      [
+        "Условный размер пор",
+        "10 мкм",
+        "Не означает удаления растворённых веществ."
+      ],
+      [
+        "Расход образца",
+        "До 20 л/мин",
+        "Зависит от состава воды и перепада давления."
+      ],
+      [
+        "Среда",
+        "Техническая вода",
+        "Для питьевой воды применимость не подтверждена."
+      ]
+    ],
+    "uses": [
+      "Проба на контуре оборотной воды",
+      "Подготовка жидкости перед следующей стадией фильтрации"
+    ],
+    "limits": "Не предназначен для питьевой воды без подтверждающих испытаний. Химическая стойкость проверяется по составу среды.",
+    "maker": "Демо Мембраны",
+    "owner": "Демо Технологии разделения",
+    "need": "Состав воды, характер частиц, требуемый расход и давление.",
+    "process": "Согласование образца жидкости, лабораторная проверка, затем испытание модуля.",
+    "market": "Специализированное применение",
+    "offers": [
+      {
+        "maker": "Демо Мембраны",
+        "price": "24 000 ₽ за опытную панель (учебное предложение)",
+        "delivery": "14 рабочих дней",
+        "unitPrice": 24000,
+        "unit": "панель (учебное предложение)"
+      }
+    ]
+  },
+  {
+    "id": "surface-control",
+    "code": "ОП-05",
+    "kind": "Услуга",
+    "title": "Проверить поверхность детали без контакта",
+    "name": "Оптическое измерение ОК-1",
+    "desc": "Демонстрационный сценарий измерения геометрии и поверхности. Можно обсудить проверку партии или настройку под конкретную деталь.",
+    "industry": [
+      "Машиностроение",
+      "Транспорт"
+    ],
+    "tasks": [
+      "Контроль качества",
+      "Измерить геометрию"
+    ],
+    "actions": [
+      "buy",
+      "adapt",
+      "consult"
+    ],
+    "readiness": "Методика для пилота",
+    "color": "#7c7d9e",
+    "art": "optics",
+    "keywords": "качество поверхность измерение дефект геометрия оптика бесконтактный деталь точность",
+    "specs": [
+      [
+        "Условная точность",
+        "0,05 мм",
+        "Для демонстрационного образца при фиксированной установке."
+      ],
+      [
+        "Размер детали",
+        "До 200 мм",
+        "Нужна проверка доступности поверхности."
+      ],
+      [
+        "Результат",
+        "Отчёт измерений",
+        "Формат согласуется с заказчиком."
+      ]
+    ],
+    "uses": [
+      "Проверка геометрии опытной детали",
+      "Сравнение поверхности до и после обработки"
+    ],
+    "limits": "Применимость к прозрачным, блестящим и сложным поверхностям требует отдельного испытания. Это обычный оптический метод без ИИ.",
+    "maker": "Демо Оптика",
+    "owner": "Демо Центр измерений",
+    "need": "Чертёж или описание, размер детали, что нужно измерить и критерий приёмки.",
+    "process": "Оценка измеримости, согласование методики и проверка образца. Автоматическое заключение о годности не обещается.",
+    "market": "Широкий круг заказчиков"
+  },
+  {
+    "id": "seal",
+    "code": "МТ-06",
+    "kind": "Изделие",
+    "title": "Подобрать уплотнение для перепадов температуры",
+    "name": "Уплотнительный элемент УЭ-2",
+    "desc": "Условный пример изделия для герметизации соединений. Параметры подбираются под среду, давление и режим работы.",
+    "industry": [
+      "Энергетика",
+      "Транспорт"
+    ],
+    "tasks": [
+      "Герметизация",
+      "Продлить срок службы"
+    ],
+    "actions": [
+      "buy",
+      "adapt",
+      "consult"
+    ],
+    "readiness": "Образец для испытаний",
+    "color": "#728b9b",
+    "art": "ring",
+    "keywords": "герметизация уплотнение кольцо резина утечка давление температура соединение",
+    "specs": [
+      [
+        "Диапазон температуры",
+        "От −40 до +180 °C",
+        "Условный ориентир, совместная работа с давлением не подтверждена."
+      ],
+      [
+        "Диаметр образца",
+        "40 мм",
+        "Другой размер согласуется отдельно."
+      ],
+      [
+        "Применение",
+        "Неподвижное соединение",
+        "Для движущихся узлов нужна другая проверка."
+      ]
+    ],
+    "uses": [
+      "Испытание соединения на температурном цикле",
+      "Подбор замены для опытного агрегата"
+    ],
+    "limits": "Нет подтверждения применения в пищевой, медицинской и взрывоопасной среде. Химическая совместимость оценивается отдельно.",
+    "maker": "Демо Герметика",
+    "owner": "Демо Материалы соединений",
+    "need": "Среда, давление, температурный цикл и чертёж соединения.",
+    "process": "Подбор образца, проверка совместимости, испытание герметичности.",
+    "market": "Специализированное применение"
+  },
+  {
+    "kind": "Материал",
+    "industry": [
+      "Машиностроение",
+      "Энергетика"
+    ],
+    "tasks": [
+      "Защита от нагрева"
+    ],
+    "actions": [
+      "buy",
+      "consult",
+      "adapt"
+    ],
+    "readiness": "Образец для испытаний",
+    "art": "layers",
+    "color": "#608697",
+    "keywords": "тепло температура защита термо нагрев покрытие изоляция горячий кожух",
+    "owner": "Демо Лаборатория материалов",
+    "need": "Уточните материал кожуха, рабочий режим и доступное пространство.",
+    "process": "Сопоставить условия и согласовать испытание образца.",
+    "id": "heat-film",
+    "code": "МТ-07",
+    "name": "Съёмный теплоизоляционный экран ЭК-1",
+    "title": "Ограничить нагрев наружного кожуха",
+    "desc": "Съёмная оболочка с механическим креплением на промышленном кожухе.",
+    "specs": [
+      [
+        "Рабочая температура",
+        "До +220 °C",
+        "Условный режим испытания образца."
+      ],
+      [
+        "Толщина решения",
+        "8 мм",
+        "Без монтажного зазора."
+      ],
+      [
+        "Монтаж",
+        "Механическое крепление",
+        "Нужен доступ к крепежу."
+      ]
+    ],
+    "uses": [
+      "Наружный кожух промышленной установки"
+    ],
+    "limits": "Нужно место под оболочку. Защита металла при прямом нагреве требует отдельной проверки.",
+    "maker": "Демо Термоэкран",
+    "market": "Специализированное применение"
+  },
+  {
+    "kind": "Материал",
+    "industry": [
+      "Машиностроение",
+      "Энергетика"
+    ],
+    "tasks": [
+      "Защита от нагрева"
+    ],
+    "actions": [
+      "buy",
+      "consult",
+      "adapt"
+    ],
+    "readiness": "Образец для испытаний",
+    "art": "layers",
+    "color": "#608697",
+    "keywords": "тепло температура защита термо нагрев покрытие изоляция горячий кожух",
+    "owner": "Демо Лаборатория материалов",
+    "need": "Уточните материал кожуха, рабочий режим и доступное пространство.",
+    "process": "Сопоставить условия и согласовать испытание образца.",
+    "id": "heat-enamel",
+    "code": "МТ-08",
+    "name": "Термостойкая эмаль ЭМ-2",
+    "title": "Защитить поверхность металлического кожуха",
+    "desc": "Тонкослойное покрытие для неподвижных деталей промышленной установки.",
+    "specs": [
+      [
+        "Рабочая температура",
+        "До +200 °C",
+        "Условное значение для сухой среды."
+      ],
+      [
+        "Толщина покрытия",
+        "0,05–0,1 мм",
+        "Для демонстрационного образца."
+      ],
+      [
+        "Способ нанесения",
+        "Распыление",
+        "Требуется подготовка поверхности."
+      ]
+    ],
+    "uses": [
+      "Окраска стального промышленного кожуха"
+    ],
+    "limits": "При циклическом нагреве и контакте с жидкостью требуется испытание.",
+    "maker": "Демо Индустриальные эмали",
+    "market": "Специализированное применение"
+  }
+];
+/* Browser-only demonstration. No network or real delivery. */
+const offlineDataKey='orbita-offline-data-v1',offlineOperator='offline-operator';
+const offlineClone=x=>JSON.parse(JSON.stringify(x));
+function offlineData(){try{const data=JSON.parse(localStorage.getItem(offlineDataKey)||'null');if(data?.products){if(!Array.isArray(data.events))data.events=[];return data;}}catch{}return {sellers:[],tickets:[],demands:[],events:[],submissions:{},products:OFFLINE_SEEDS.map(p=>({...p,example:true,sellerId:'example-seller',status:'published',revision:1,reviewNote:'',room:'avrora',createdAt:new Date().toISOString(),spec:p.specs.map(s=>s[0]+': '+s[1]).join('\n'),price:p.offers?.[0]?.price||'Стоимость после уточнения задачи',delivery:p.process}))};}
+async function offlineApi(path,key,body){
+ const db=offlineData(),url=new URL(path,'https://offline.invalid'),p=url.pathname,actor=db.sellers.find(s=>s.token===key),operator=key===offlineOperator,roomName=url.searchParams.get('room')||'avrora',stamp=()=>new Date().toISOString(),id=()=>crypto.randomUUID(),deny=message=>{throw Error(message);};
+ const product=x=>db.products.find(p=>p.id===x),safeSeller=s=>({id:s.id,name:s.name}),safeTicket=t=>{const{token,...publicPart}=t;const fr=(t.messages||[]).find(m=>m.role!=='visitor')?.createdAt||null;return {...publicPart,firstResponseAt:fr};},safeDemand=d=>{const{token,messages,suggestions,links,...data}=d;return data;};
+ const offlineMetrics=rn=>{const evs=(db.events||[]).filter(e=>!rn||e.room===rn),tks=db.tickets.filter(t=>!rn||product(t.productId)?.room===rn);let tm=0,rc=0;for(const t of tks){const fr=(t.messages||[]).find(m=>m.role!=='visitor')?.createdAt;if(fr){const m=Math.max(0,(Date.parse(fr)-Date.parse(t.createdAt))/60000);if(Number.isFinite(m)){tm+=m;rc++;}}}return{searches:evs.filter(e=>e.kind==='search'||e.kind==='search_empty').length,emptySearches:evs.filter(e=>e.kind==='search_empty').length,productViews:evs.filter(e=>e.kind==='product_view').length,summaryCopies:evs.filter(e=>e.kind==='summary_copy').length,ticketStarts:evs.filter(e=>e.kind==='ticket_start').length,avgFirstResponseMinutes:rc?Math.round(tm/rc):null,recentEmptyQueries:[...new Set(evs.filter(e=>e.kind==='search_empty'&&e.query).map(e=>e.query))].slice(0,8)};};
+ const save=()=>{try{localStorage.setItem(offlineDataKey,JSON.stringify(db));}catch{deny('Браузер не разрешил сохранить данные. Откройте файл в обычной вкладке Edge или Chrome.');}},done=x=>{if(body)save();return offlineClone(x);};
+ const once=(kind,fn)=>{const signature=JSON.stringify([kind,key,body]);if(body.clientId&&db.submissions[body.clientId]){const old=db.submissions[body.clientId];if(old.signature!==signature)deny('Данные изменились. Откройте форму повторно.');return old.result;}const result=fn();if(body.clientId)db.submissions[body.clientId]={signature,result};return result;};
+ const ticket=x=>{const t=db.tickets.find(t=>t.id===x);if(!t)deny('Обращение не найдено в этой автономной копии.');const role=operator?'operator':t.token===key?'visitor':actor?.id===product(t.productId)?.sellerId?'seller':null;if(!role)deny('Откройте личную ссылку нужной роли в этой автономной копии.');return{t,role};};
+ const demand=x=>{const d=db.demands.find(d=>d.id===x);if(!d)deny('Задача не найдена.');const role=operator?'operator':d.token===key?'visitor':null;if(!role)deny('Нужна личная ссылка этой задачи.');return{d,role};};
+ if(!body&&p==='/api/catalog')return done({products:db.products.filter(p=>p.room===roomName&&p.status==='published').slice().reverse()});
+ let m=p.match(/^\/api\/products\/([^/]+)$/);if(!body&&m){const x=product(m[1]);if(!x||x.status!=='published'||x.room!==roomName)deny('Карточка не опубликована.');return done({product:x});}
+ if(!body&&p==='/api/admin'){if(!operator)deny('Откройте режим оператора через верхнюю полосу демо.');return done({products:db.products.filter(p=>p.room===roomName).slice().reverse(),tickets:db.tickets.filter(t=>product(t.productId)?.room===roomName).map(safeTicket).reverse(),metrics:offlineMetrics(roomName)});}
+ if(!body&&p==='/api/admin/demands'){if(!operator)deny('Нужен режим оператора.');return done({demands:db.demands.filter(d=>d.room===roomName).map(safeDemand).reverse()});}
+ m=p.match(/^\/api\/sellers\/([^/]+)$/);if(!body&&m){if(actor?.id!==m[1])deny('Нужна личная ссылка продавца.');return done({seller:safeSeller(actor),products:db.products.filter(p=>p.sellerId===actor.id).reverse(),tickets:db.tickets.filter(t=>product(t.productId)?.sellerId===actor.id).map(safeTicket).reverse()});}
+ m=p.match(/^\/api\/tickets\/([^/]+)$/);if(!body&&m){const{t,role}=ticket(m[1]);const{messages,project,revision,versions,...plain}=safeTicket(t),source=db.demands.find(d=>(d.links||[]).some(l=>l.id===t.id));return done({ticket:plain,role,product:t.snapshot||product(t.productId),productAvailable:product(t.productId)?.status==='published',messages:messages||[],project:project||{},revision:revision||0,versions:versions||[],sourceDemand:source&&role!=='seller'?{id:source.id,number:source.number,title:source.title}:null});}
+ m=p.match(/^\/api\/demands\/([^/]+)$/);if(!body&&m){const{d,role}=demand(m[1]);return done({demand:safeDemand(d),role,messages:d.messages||[],suggestions:(d.suggestions||[]).map(x=>product(x)?.status==='published'?product(x):{id:x,unavailable:true}),links:(d.links||[]).map(l=>({id:l.id,number:l.number,status:db.tickets.find(t=>t.id===l.id)?.status,...(role==='visitor'?{token:l.token}:{})}))});}
+ if(!body)deny('Раздел недоступен в автономном демо.');
+ if(p==='/api/events')return done((()=>{if(!Array.isArray(db.events))db.events=[];db.events.unshift({kind:body.kind,room:body.room||'avrora',query:body.query||'',productId:body.productId||'',resultCount:body.resultCount||0,createdAt:stamp()});db.events=db.events.slice(0,500);return{ok:true};})());
+ if(p==='/api/sellers')return done(once('seller',()=>{if(!body.name?.trim())deny('Укажите название.');const s={id:id(),token:id()+id(),name:body.name};db.sellers.push(s);return s;}));
+ m=p.match(/^\/api\/sellers\/([^/]+)\/products(?:\/([^/]+))?$/);if(m){if(actor?.id!==m[1])deny('Нужен кабинет продавца.');return done(once('product',()=>{if(!body.owner?.trim()||/^(уточняется|неизвестно|не указан)$/iu.test(body.owner.trim()))deny('Укажите подтверждённого правообладателя или сохраните черновик.');if(!body.clearance||!body.actions?.length)deny('Выберите формат и подтвердите допуск.');for(const k of['name','title','desc','spec','price','delivery','limits'])if(!body[k]?.trim())deny('Заполните обязательные поля.');const old=m[2]?product(m[2]):null;if(m[2]&&old?.sellerId!==actor.id)deny('Карточка недоступна.');const x={...(old||{}),id:old?.id||id(),sellerId:actor.id,maker:body.maker?.trim().slice(0,100)||'Не указан',owner:body.owner.trim(),name:body.name,title:body.title,desc:body.desc,kind:body.kind,spec:body.spec,price:body.price,delivery:body.delivery,limits:body.limits,readiness:body.readiness||'Требует проверки',actions:body.actions,industry:[body.industry||'Машиностроение'],tasks:[OFFLINE_SEEDS.some(s=>s.tasks?.includes(body.taskGroup))?body.taskGroup:(OFFLINE_SEEDS.some(s=>s.tasks?.includes(body.title))?body.title:'Другая задача')],uses:[body.uses||body.title],room:body.room||'avrora',specs:body.spec.split('\n').map(s=>{const i=s.indexOf(':');return i>0?[s.slice(0,i),s.slice(i+1),'']:[s,'',''];}),status:'pending',reviewNote:'',revision:(old?.revision||0)+1,createdAt:old?.createdAt||stamp()};if(old)Object.assign(old,x);else db.products.push(x);return{product:x};}));}
+ m=p.match(/^\/api\/products\/([^/]+)\/moderation$/);if(m){if(!operator)deny('Одобрение доступно в режиме оператора.');const x=product(m[1]);if(!x||body.revision!==x.revision)deny('Редакция изменилась. Обновите очередь.');x.status=body.status;x.reviewNote=body.status==='rejected'?body.reason||'Уточните описание':'';return done({status:x.status});}
+ if(p==='/api/tickets')return done(once('ticket',()=>{const x=product(body.productId);if(x?.status!=='published'||!x.actions.includes(body.action))deny('Выберите опубликованное решение.');if(!body.consent)deny('Подтвердите передачу запроса.');const source=body.demandRef?db.demands.find(d=>d.id===body.demandRef.id&&d.token===body.demandRef.token):null;if(body.demandRef&&(!source||source.status==='closed'||!source.suggestions.includes(x.id)))deny('Нужна открытая задача и предложенное решение.');const t={id:id(),token:id()+id(),productId:x.id,company:body.company,action:body.action,quantity:body.quantity,message:body.message,brief:body.brief||{},createdAt:stamp(),status:'new',messages:[],versions:[],project:{},revision:0,snapshot:offlineClone(x)};t.number='ОРБ-'+t.id.slice(0,8).toUpperCase();db.tickets.push(t);if(source)source.links.push({id:t.id,number:t.number,token:t.token});return{id:t.id,token:t.token,number:t.number};}));
+ m=p.match(/^\/api\/tickets\/([^/]+)\/(messages|status|project|terms|accept)$/);if(m){const{t,role}=ticket(m[1]),action=m[2];if(action==='status'){const event=ticketLifecycle.transition(t,role,body,stamp());if(event){(t.history||=[]).push(event);t.status=event.status;}return done({status:t.status,history:t.history||[]});}if(t.status==='closed'&&action!=='project')deny('Обращение закрыто. Верните его в работу.');return done(once('ticket-'+action,()=>{if(action==='messages'){if(!body.body?.trim())deny('Введите сообщение.');const msg={id:id(),role,body:body.body,createdAt:stamp()};t.messages.push(msg);t.status=role==='visitor'?'review':'answered';return msg;}if(action==='project'){if(body.revision!==t.revision)deny('План изменился. Загрузите сохранённый план.');t.project=body.data;t.revision++;return{project:t.project,revision:t.revision};}if(role==='operator')deny('Оператор не подтверждает условия за стороны.');if(action==='terms'){if(body.baseVersion!==(t.versions.at(-1)?.number||0))deny('Появилась новая версия условий.');if(t.action!=='license')for(const k of['subject','volume','deadline','acceptance','logistics','rights','payment'])if(!body.terms[k]?.trim()||/^(уточняется|согласовать|по согласованию)[.!…]?$/iu.test(body.terms[k].trim()))deny('Укажите конкретные условия.');for(const k of['amount','rate']){const v=body.terms[k]?.trim();if(v&&(!Number.isFinite(Number(v))||Number(v)<0||(k==='rate'&&Number(v)>100)))deny('Проверьте числовое значение.');}const v={id:id(),number:t.versions.length+1,author:role,terms:body.terms,createdAt:stamp(),accepted:[]};t.versions.push(v);return{version:v};}const v=t.versions.at(-1);if(!v||v.id!==body.versionId)deny('Подтвердить можно только последнюю версию.');if(t.action==='license'&&orbitaPayment.missing(v.terms).length)deny('Дополните условия лицензии.');if(t.action!=='license'&&v.terms.amount==='')deny('Укажите сумму перед подтверждением.');if(!v.accepted.includes(role))v.accepted.push(role);return{version:v};}));}
+ if(p==='/api/demands')return done(once('demand',()=>{if(!body.consent||!body.title?.trim()||!body.task?.trim()||!body.criteria?.trim())deny('Заполните задачу и подтвердите передачу.');const d={...body,id:id(),token:id()+id(),status:'new',messages:[],suggestions:[],links:[],createdAt:stamp()};delete d.clientId;delete d.consent;d.number='ЗАД-'+d.id.slice(0,8).toUpperCase();db.demands.push(d);return{id:d.id,token:d.token,number:d.number};}));
+ m=p.match(/^\/api\/demands\/([^/]+)\/(messages|suggestions|status)$/);if(m){const{d,role}=demand(m[1]),action=m[2];if(action==='status'){if(!operator)deny('Статус меняет оператор.');d.status=body.status;return done({status:d.status});}if(d.status==='closed')deny('Задача закрыта.');return done(once('demand-'+action,()=>{if(action==='messages'){if(!body.body?.trim())deny('Введите сообщение.');const msg={id:id(),role,body:body.body,createdAt:stamp()};d.messages.push(msg);if(role==='visitor')d.status='review';return msg;}if(!operator)deny('Решения предлагает оператор.');const ids=[...new Set(body.productIds||[])];if(!ids.length||ids.length>3||body.note?.length<10)deny('Выберите 1–3 решения и поясните выбор.');if(ids.some(x=>product(x)?.status!=='published'||product(x)?.room!==d.room))deny('Решение недоступно.');d.suggestions=ids;d.status='proposed';d.messages.push({id:id(),role:'operator',body:body.note,createdAt:stamp()});return{ok:true};}));}
+ deny('Действие недоступно в автономной версии.');
+}
+</script><script>/* Public catalog, discovery and comparison. */
+const catalogActions = ['buy', 'license', 'adapt', 'consult'];
+const catalogActionHelp = {
+  buy: 'Уточнить объём, цену и условия поставки.',
+  license: 'Обсудить права, территорию и условия использования.',
+  adapt: 'Проверить возможность доработки под ваши требования.',
+  consult: 'Уточнить применимость и выбрать следующий шаг.'
+};
+const catalogRoom = () => 'room=' + encodeURIComponent(room);
+const productUrl = id => '#/product/' + encodeURIComponent(id);
+const catalogNormalize = value => String(value ?? '').toLocaleLowerCase('ru').replace(/ё/g, 'е').replace(/(?:rs|рс)[\s‐‑–—-]*(232|485)/g, 'rs$1').replace(/ip[\s‐‑–—-]*(\d{2})/g, 'ip$1').replace(/[^а-яa-z0-9]+/g, ' ').trim();
+
+function catalogProduct(value) {
+  const list = source => (Array.isArray(source) ? source : String(source ?? '').split('\n')).filter(Boolean);
+  return {
+    ...value,
+    kind: value.kind || 'Технология',
+    industry: list(value.industry),
+    uses: list(value.uses),
+    tasks: list(value.tasks?.length ? value.tasks : value.title),
+    specs: Array.isArray(value.specs) && value.specs.length ? value.specs : value.spec ? [['Характеристики', value.spec]] : [],
+    actions: catalogActions.filter(action => value.actions?.includes(action))
+  };
+}
+
+function trackEvent(kind, data = {}) {
+  try {
+    api('/api/events', null, { room, kind, ...data }).catch(() => {});
+  } catch {}
+}
+
+async function loadCatalog() {
+  const result = await api('/api/catalog?' + catalogRoom());
+  return result.products.map(catalogProduct).sort((a, b) => Number(Boolean(a.example)) - Number(Boolean(b.example)));
+}
+
+async function loadCatalogProduct(id) {
+  const result = await api('/api/products/' + encodeURIComponent(id) + '?' + catalogRoom());
+  return catalogProduct(result.product);
+}
+
+const catalogIcon = '<svg aria-hidden="true" width="44" height="44" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m22 8 15 8-15 8-15-8 15-8Z"/><path d="m7 22 15 8 15-8M7 28l15 8 15-8"/></svg>';
+
+function catalogTools(product) {
+  const favorite = state.favorites.includes(product.id);
+  const compared = state.compare.includes(product.id);
+  return `<div class="actions catalog-tools">
+    <button type="button" class="secondary" data-fav="${esc(product.id)}" aria-pressed="${favorite}">${favorite ? '♥ В избранном' : '♡ В избранное'}</button>
+    <button type="button" class="secondary" data-compare="${esc(product.id)}" aria-pressed="${compared}">${compared ? '✓ В сравнении' : '+ Сравнить'}</button>
+  </div>`;
+}
+
+function catalogCard(product, reason = '') {
+  return `<article class="card catalog-card">
+    <div class="catalog-art art-${esc(product.id)}">${catalogIcon}<span class="tag">${product.example ? 'Условный пример' : esc(product.kind)}</span></div>
+    <small>${esc([product.kind, product.code].filter(Boolean).join(' · '))}</small>
+    <h2><a href="${productUrl(product.id)}">${esc(product.name)}</a></h2>
+    <p>${esc(product.title)}</p>
+    ${typeof reason==='string' && reason ? '<p class="notice">'+esc(reason)+'</p>' : ''}
+    <div class="product-sectors">${product.industry.map(item => `<span class="tag">${esc(item)}</span>`).join('')}</div>
+    <a class="button" href="${productUrl(product.id)}">Подробнее →</a>
+    ${catalogTools(product)}
+  </article>`;
+}
+
+function catalogStatus() {
+  return state.compare.length ? `<a class="button secondary" href="#/compare">Сравнить · ${state.compare.length}</a>` : '';
+}
+
+function wireCatalogTools(refresh) {
+  document.querySelectorAll('[data-fav], [data-compare]').forEach(button => {
+    button.onclick = () => {
+      const [key, id] = button.dataset.fav ? ['favorites', button.dataset.fav] : ['compare', button.dataset.compare];
+      const entries = state[key];
+      if (entries.includes(id)) {
+        state[key] = entries.filter(item => item !== id);
+      } else if (key === 'compare' && entries.length >= 3) {
+        error(new Error('Для сравнения можно выбрать до трёх решений.'));
+        return;
+      } else {
+        entries.push(id);
+      }
+      const errorNode = document.querySelector('#error');
+      if (errorNode) errorNode.hidden = true;
+      persist();
+      updateNav();
+      refresh();
+      document.querySelector(`[data-${key === 'compare' ? 'compare' : 'fav'}="${CSS.escape(id)}"]`)?.focus();
+    };
+  });
+}
+
+function catalogSearch(value = '', home = false) {
+  return `<form id="catalog-search" class="catalog-search">
+    <label for="catalog-query" class="visually-hidden">Задача, технология или характеристика</label>
+    <input id="catalog-query" name="q" type="search" maxlength="200" value="${esc(value)}" placeholder="Например, вибрация насоса или очистка технической воды">
+    <button type="submit">${home ? 'Найти решение' : 'Найти'}</button>
+  </form>`;
+}
+
+function readCatalogQuery() {
+  return new URLSearchParams(location.hash.split('?')[1] || '').get('q') || '';
+}
+
+// Compare upper operating-temperature ratings, never storage or ambient figures.
+function upperTemperature(product) {
+  for (const [name, value] of product.specs) {
+    if (!/^рабочая температура$/iu.test(name.trim())) continue;
+    const match = /^(?:до\s*)?([+−-]?\d+(?:[.,]\d+)?)\s*°?\s*[cс]$/iu.exec(value.trim());
+    if (match) return Number(match[1].replace('−','-').replace(',','.'));
+  }
+  return null;
+}
+function temperatureQuery(input) {
+  const found = /(?:рабоч\S*\s+)?температур\S*\s*(не ниже|не менее|не выше|не более|выше|ниже|>=|<=|≥|≤|>|<|=)?\s*([+−-]?\d+(?:[.,]\d+)?)\s*(?:°\s*)?[cс](?![а-яa-z])/iu.exec(input);
+  if (!found) return {rest:input};
+  const op = found[1] || '=';
+  const value = Number(found[2].replace(',','.').replace('−','-'));
+  const modes={'не ниже':'≥','не менее':'≥','>=':'≥','не выше':'≤','не более':'≤','<=':'≤','выше':'>','ниже':'<'};
+  return {rest:input.replace(found[0],' '),value,op:modes[op]||op};
+}
+function passesTemperature(product, q) {
+  if(q.value===undefined) return true;
+  const t=upperTemperature(product);
+  if(t===null) return false;
+  return ({'≥':t>=q.value,'≤':t<=q.value,'>':t>q.value,'<':t<q.value,'=':t===q.value})[q.op];
+}
+function catalogMatch(product, query) {
+  const searchText = catalogNormalize([
+    product.name, product.title, product.desc, product.kind, product.code, product.keywords, product.analog,
+    ...product.industry, ...product.uses, ...product.tasks, ...product.specs.flatMap(spec => spec.slice(0, 2))
+  ].join(' '));
+  return query.every(word => searchText.includes(word));
+}
+
+function catalogFilter(label, name, options, initial = '') {
+  return `<label>${label}<select name="${name}">${catalogOptions(options, initial)}</select></label>`;
+}
+
+function catalogOptions(options, selected = '') {
+  return options.map(([key, caption]) => `<option value="${esc(key)}"${key === selected ? ' selected' : ''}>${esc(caption)}</option>`).join('');
+}
+
+function catalogChoices(products, field, caption) {
+  const values = [...new Set(products.flatMap(product => product[field]))].sort((a, b) => a.localeCompare(b, 'ru'));
+  return [['', caption], ...values.map(value => [value, value])];
+}
+
+async function catalogListing(favorites, currentGeneration) {
+  let products = [];
+  let search = readCatalogQuery();
+  render(`<div class="eyebrow">Промышленная витрина</div>
+    <h1>${favorites ? 'Избранное' : 'Каталог решений'}</h1>
+    ${catalogSearch(search)}
+    ${!favorites ? `<div class="quick-chips" aria-label="Быстрые примеры поиска"><span class="muted small">Примеры для проверки:</span>${[['Рабочая температура не ниже 220 °C','Температура ≥ 220 °C'],['RS485','Интерфейс RS485'],['композит','Композитные панели'],['вибраци','Контроль вибрации']].map(([q,l])=>`<button type="button" class="secondary compact quick-chip" data-q="${esc(q)}">${esc(l)}</button>`).join('')}</div>` : ''}
+    <div class="catalog-layout ${favorites?'saved-layout':''}">
+      <form id="catalog-filters" class="panel catalog-filters" aria-label="Фильтры каталога">
+        ${catalogFilter('Тип решения', 'kind', [['', 'Все типы']])}
+        ${catalogFilter('Отрасль', 'industry', [['', 'Все отрасли']])}
+        ${catalogFilter('Круг применения', 'market', [['', 'Любой']])}
+        ${catalogFilter('Формат сотрудничества', 'action', [['', 'Все форматы'], ...catalogActions.map(action => [action, labels[action]])])}
+        ${catalogFilter('Показывать', 'availability', [['', 'Все решения'], ['live', 'Участников'], ['example', 'Примеры']])}
+        ${catalogFilter('Сортировка', 'sort', [['', 'Сначала новые'], ['name', 'По алфавиту']])}
+        <button class="secondary" type="reset">Сбросить фильтры</button>
+      </form>
+      <div>
+        <div class="actions"><p id="catalog-count" role="status">Загрузка каталога…</p><span id="catalog-selection">${catalogStatus()}</span></div>
+        <div class="grid" id="catalog-grid"></div>
+      </div>
+    </div>`);
+  document.querySelector('#catalog-grid').parentElement.insertAdjacentHTML('beforeend', demandEntry());
+  const form = document.querySelector('#catalog-filters');
+  const queryInput = document.querySelector('#catalog-query');
+  const update = () => {
+    const filters = Object.fromEntries(new FormData(form));
+    const requirement = temperatureQuery(search);
+    const query = catalogNormalize(requirement.rest).split(' ').filter(Boolean);
+    const filtered = products.filter(product =>
+      passesTemperature(product, requirement) &&
+      (!favorites || state.favorites.includes(product.id)) &&
+      (!filters.kind || product.kind === filters.kind) &&
+      (!filters.industry || product.industry.includes(filters.industry)) &&
+      (!filters.market || product.market === filters.market) &&
+      (!filters.action || product.actions.includes(filters.action)) &&
+      (!filters.availability || Boolean(product.example) === (filters.availability === 'example'))
+    );
+    const sort = (a, b) => a.name.localeCompare(b.name, 'ru');
+    const exact = filtered.filter(product => catalogMatch(product, query));
+    if (filters.sort === 'name') exact.sort(sort);
+    const partial = !exact.length && query.length > 1 ? filtered
+      .map(product => [product, query.filter(word => catalogMatch(product, [word])).length])
+      .filter(([, score]) => score)
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 3).map(([product]) => product) : [];
+    const emptyLabel = favorites && !state.favorites.length ? 'Сохраните решения из каталога, чтобы вернуться к ним позже.' : 'По этим условиям решения не найдены.';
+    stable('#catalog-count', 'Найдено: ' + exact.length);
+    stable('#catalog-selection', catalogStatus());
+    stable('#catalog-grid', exact.length ? exact.map(product => catalogCard(product, requirement.value === undefined ? '' : 'Рабочая температура до '+upperTemperature(product)+' °C соответствует условию '+requirement.op+' '+requirement.value+' °C. '+(product.limits||'Ограничения требуют уточнения.')+' Пригодность подтверждает специалист.')).join('') : partial.length
+      ? '<p class="notice">Точных совпадений нет. Найдены отдельные слова запроса.</p>' + partial.map(catalogCard).join('')
+      : `<div class="empty">${emptyLabel}</div>`);
+    wireCatalogTools(update);
+  };
+  const load = async () => {
+    const latest = await loadCatalog();
+    if (currentGeneration !== generation) return;
+    products = latest;
+    for (const [key, caption] of [['kind', 'Все типы'], ['industry', 'Все отрасли'], ['market', 'Любой']]) {
+      const select = form.elements[key];
+      const choices = catalogChoices(products.filter(product => product[key]?.length), key, caption);
+      if (select.value && !choices.some(([value]) => value === select.value)) choices.push([select.value, select.value]);
+      const value = select.value;
+      const html = catalogOptions(choices);
+      if (select.innerHTML !== html) {
+        select.innerHTML = html;
+        select.value = value;
+      }
+    }
+    update();
+  };
+  document.querySelector('#catalog-search').onsubmit = event => {
+    event.preventDefault();
+    search = queryInput.value;
+    update();
+    const trimmed = search.trim();
+    if (trimmed) {
+      const countText = document.querySelector('#catalog-count')?.textContent || '';
+      const cnt = Number((/\d+/.exec(countText) || [0])[0]);
+      trackEvent(cnt ? 'search' : 'search_empty', { query: trimmed, resultCount: cnt });
+    }
+  };
+  document.querySelectorAll('.quick-chip').forEach(btn => {
+    btn.onclick = () => {
+      queryInput.value = btn.dataset.q;
+      search = btn.dataset.q;
+      update();
+      const countText = document.querySelector('#catalog-count')?.textContent || '';
+      const cnt = Number((/\d+/.exec(countText) || [0])[0]);
+      trackEvent(cnt ? 'search' : 'search_empty', { query: search, resultCount: cnt });
+    };
+  });
+  form.onchange = update;
+  form.onreset = () => {
+    queryInput.value = '';
+    search = '';
+    queueMicrotask(update);
+  };
+  await load();
+  if (currentGeneration === generation) watch(load);
+}
+
+async function catalogHome(currentGeneration) {
+  render(`<section class="rada-home"><div class="rada-sail" aria-hidden="true"></div><div class="eyebrow">Витрина РИДов</div><h1>Начните с задачи.<br><span>Найдите промышленное решение.</span></h1>
+    ${catalogSearch('',true)}<div class="task-picks">${[['Рабочая температура не ниже 220 °C','Кожух: от 220 °C'],['вибраци','Контроль вибрации'],['мембран','Очистка воды'],['композит','Лёгкие конструкции']].map(([q,t])=>'<a href="#/catalog?q='+encodeURIComponent(q)+'">'+t+' ↗</a>').join('')}</div></section>
+    <section><div class="section-line"><h2>Промышленные разработки</h2><a href="#/catalog">Весь каталог →</a></div><div class="grid" id="featured-catalog" aria-live="polite"></div></section>
+    <section class="entry-pair"><article><h2>Предлагаете разработку?</h2><p>Разберите, что уже известно, и подготовьте первое предложение.</p><a class="button" href="#/first-sale">Готовлю первую продажу →</a> <a href="#/start">Создать карточку</a></article><article><h2>Ищете решение под задачу?</h2><p>Опишите условия работы. Оператор подберёт варианты из каталога.</p><a class="button secondary" href="#/need">Описать задачу →</a></article></section>`);
+  document.querySelector('#catalog-search').onsubmit = event => {
+    event.preventDefault();
+    const value = new FormData(event.currentTarget).get('q').trim();
+    location.hash = '#/catalog' + (value ? '?' + new URLSearchParams({q: value}) : '');
+  };
+  let featured = [];
+  const refresh = () => {
+    stable('#featured-catalog', featured.length ? featured.map(catalogCard).join('') + catalogStatus() : '<p class="empty">Пока нет опубликованных решений.</p>');
+    wireCatalogTools(refresh);
+  };
+  const products = await loadCatalog();
+  if (currentGeneration !== generation) return;
+  const priority=['vibration','water-filter','light-structure'];
+  const ordered=[...products.filter(x=>!x.example),...priority.map(id=>products.find(x=>x.id===id)).filter(Boolean),...products];
+  featured=[...new Map(ordered.map(item=>[item.id,item])).values()].slice(0,3);
+  refresh();
+}
+
+function sharedCatalogTasks(products) {
+  return products[0]?.tasks.filter(task => products.every(product => task !== 'Другая задача' && product.tasks.some(item => catalogNormalize(item) === catalogNormalize(task)))) || [];
+}
+
+function catalogProductDetail(product, alternatives) {
+  const offer = product.offers?.find(item => item.maker === product.maker) || product.offers?.[0];
+  const claims = [
+    ['Поставщик или изготовитель', product.maker],
+    ['Правообладатель', product.owner],
+    ['Готовность', product.readiness],
+    ['Стоимость', product.price || offer?.price],
+    ['Сроки и передача результата', product.delivery || offer?.delivery],
+    ['Известные альтернативы', product.analog]
+  ].filter(([, value]) => value);
+  return `<div class="breadcrumb"><a href="#/catalog">← Каталог</a></div>
+    <section class="hero product-hero">
+      <div class="eyebrow">${esc([product.kind, product.code].filter(Boolean).join(' · '))}</div>
+      <h1>${esc(product.name)}</h1>
+      <p>${esc(product.title)}</p>
+      <div class="product-sectors">${product.industry.map(value => `<span class="tag">${esc(value)}</span>`).join('')}<span class="tag level-badge">Уровень 1–2 · Открытые сведения</span></div>
+      <div class="hero-links">${product.actions.map(a=>'<a href="#/apply/'+encodeURIComponent(product.id)+'/'+a+'">'+esc(labels[a])+' →</a>').join('')}<button type="button" class="secondary compact copy-summary-btn" id="copy-summary">Скопировать сводку</button></div>
+    </section>
+    ${product.specs.length ? `<section class="panel"><h2>Характеристики</h2><div class="grid spec-grid">${product.specs.map(([key, value, note]) =>
+      `<div class="spec"><h3>${esc(key)}</h3><p><strong>${esc(value)}</strong></p>${note ? `<p class="muted">${esc(note)}</p>` : ''}</div>`).join('')}</div></section>` : ''}
+    ${product.example ? '<p class="notice">Условный пример. Характеристики и условия приведены для демонстрации. Запрос по карточке получит оператор показа.</p>' : ''}
+    <div class="notice level-note"><strong>Защита данных (Уровень 1–2):</strong> в открытой карточке показаны только согласованные характеристики и ограничения. Контакты, реквизиты и закрытая КД (Уровень 3) открываются после идентификации сторон и персонального решения правообладателя.</div>
+    <section class="panel"><h2>О решении</h2><p>${esc(product.desc)}</p>
+      ${product.uses.length ? `<h3>Где применяется</h3><ul>${product.uses.map(value => `<li>${esc(value)}</li>`).join('')}</ul>` : ''}
+      ${product.limits ? `<div class="notice"><strong>Ограничения применения</strong><p>${esc(product.limits)}</p></div>` : ''}
+      <div id="product-tools"></div>
+    </section>
+    ${claims.length ? `<section class="panel"><h2>Сведения о предложении</h2><dl>${claims.map(([key, value]) => `<dt>${key}</dt><dd>${esc(value)}</dd>`).join('')}</dl></section>` : ''}
+    <section class="panel"><h2>Обсудить с представителем</h2>
+      ${product.need ? `<p><strong>Что подготовить.</strong> ${esc(product.need)}</p>` : ''}
+      ${product.process ? `<p><strong>Следующий шаг.</strong> ${esc(product.process)}</p>` : ''}
+      <div class="grid">${product.actions.map(action => `<div><p>${catalogActionHelp[action]}</p><a class="button" href="#/apply/${encodeURIComponent(product.id)}/${action}">${esc(labels[action])} →</a></div>`).join('')}</div>
+    </section>
+    ${alternatives.length ? '<section><h2>Варианты для той же задачи</h2><div class="grid" id="matching-products"></div></section>' : ''}`;
+}
+
+async function catalogDetail(id, currentGeneration) {
+  const [product, products] = await Promise.all([loadCatalogProduct(id), loadCatalog()]);
+  if (currentGeneration !== generation) return;
+  const alternatives = products.filter(item => item.id !== product.id && sharedCatalogTasks([product, item]).length).slice(0, 6);
+  render(catalogProductDetail(product, alternatives));
+  trackEvent('product_view', { productId: product.id });
+  document.querySelector('#copy-summary')?.addEventListener('click', async btnEv => {
+    const btn = btnEv.currentTarget;
+    const specsText = product.specs.map(([k, v]) => `- ${k}: ${v}`).join('\n');
+    const summary = [
+      `Решение: ${product.name}`,
+      `Задача: ${product.title}`,
+      product.readiness ? `Готовность: ${product.readiness}` : '',
+      product.price || product.offers?.[0]?.price ? `Стоимость: ${product.price || product.offers?.[0]?.price}` : '',
+      specsText ? `Характеристики:\n${specsText}` : '',
+      product.limits ? `Ограничения: ${product.limits}` : '',
+      `Ссылка: ${location.href}`
+    ].filter(Boolean).join('\n');
+    try { await navigator.clipboard.writeText(summary); } catch {}
+    trackEvent('summary_copy', { productId: product.id });
+    if (btn) btn.textContent = 'Сводка скопирована ✓';
+    notify('Сводка карточки скопирована для внутреннего согласования.');
+  });
+  const refresh = () => {
+    stable('#product-tools', catalogTools(product) + catalogStatus());
+    stable('#matching-products', alternatives.map(catalogCard).join(''));
+    wireCatalogTools(refresh);
+  };
+  refresh();
+}
+
+async function catalogCompare(parts, currentGeneration) {
+  const explicit = [...new Set(parts.slice(1).filter(Boolean))].slice(0, 3);
+  const ids = explicit.length ? explicit : state.compare.slice(0, 3);
+  const results = await Promise.all(ids.map(async id => {
+    try { return await loadCatalogProduct(id); }
+    catch { return null; }
+  }));
+  if (currentGeneration !== generation) return;
+  const products = results.filter(Boolean);
+  const renderCompare = () => {
+    const selected = explicit.length ? products : products.filter(product => state.compare.includes(product.id));
+    const tasks = sharedCatalogTasks(selected);
+    const row = (name, values) => `<tr><th scope="row">${esc(name)}</th>${values.map(value => `<td>${esc(value || 'Требует уточнения')}</td>`).join('')}</tr>`;
+    const specLabels = new Map();
+    for (const product of selected) {
+      for (const [name] of product.specs) specLabels.set(catalogNormalize(name), name);
+    }
+    const table = `<p class="notice">${tasks.length
+      ? 'Общая задача: ' + tasks.map(esc).join(', ') + '. Проверьте ограничения и условия применения.'
+      : 'У выбранных карточек нет общей задачи. Сравнение параметров само по себе не подтверждает взаимозаменяемость.'}</p>
+      <div class="table-scroll"><table class="compare-table"><thead><tr><th scope="col">Параметр</th>${selected.map(product => `<th scope="col"><a href="${productUrl(product.id)}">${esc(product.name)}</a></th>`).join('')}</tr></thead><tbody>
+      ${row('Назначение', selected.map(product => product.title))}
+      ${[...specLabels].map(([key, name]) => row(name, selected.map(product => product.specs.find(spec => catalogNormalize(spec[0]) === key)?.slice(1).filter(Boolean).join('. ')))).join('')}
+      ${row('Статус данных', selected.map(p => p.example ? 'Условный пример' : 'Сведения автора'))}
+      ${row('Готовность', selected.map(p => p.readiness))}
+      ${row('Цена или порядок расчёта', selected.map(p => p.offers?.[0]?.price || p.price))}
+      ${row('Срок поставки', selected.map(p => p.offers?.[0]?.delivery || (!p.example ? p.delivery : null)))}
+      ${row('Ограничения', selected.map(product => product.limits))}
+      ${row('Поставщик или изготовитель', selected.map(product => product.maker))}
+      ${row('Форматы сотрудничества', selected.map(product => product.actions.map(action => labels[action]).join(', ')))}
+      </tbody></table></div>`;
+    render(`<a href="#/catalog">← Каталог</a><h1>Сравнение решений</h1>
+      ${results.some(result => !result) ? '<p class="notice">Некоторые решения сейчас недоступны.</p>' : ''}
+      ${selected.length >= 2 ? table : '<p class="empty">Отметьте от двух до трёх решений в каталоге или карточках.</p>'}
+      <div class="grid">${selected.map(catalogCard).join('')}</div>
+      ${!explicit.length && state.compare.length ? '<p><button class="secondary" id="clear-compare">Очистить сравнение</button></p>' : ''}`);
+    wireCatalogTools(renderCompare);
+    document.querySelector('#clear-compare')?.addEventListener('click', () => {
+      state.compare = [];
+      persist();
+      updateNav();
+      renderCompare();
+    });
+  };
+  renderCompare();
+}
+
+const catalogGuide = [
+  ['Задача', 'Опишите условия работы и проверяемый результат. Зафиксируйте объём и желаемый срок, если они известны.'],
+  ['Применимость', 'Сопоставьте характеристики и ограничения с условиями вашей площадки. Уточните, какие данные нужны представителю разработки.'],
+  ['Права', 'Уточните, кто может предоставить права использования. Для лицензии обсудите территорию, срок и способы использования.'],
+  ['Экономика', 'Оцените затраты на подготовку, образец, испытания и выпуск партии. Проверьте допущения с представителем.'],
+  ['Первая проверка', 'Согласуйте образец или участок, методику и критерий успеха. Зафиксируйте ответственного и следующий шаг.']
+];
+
+function renderCatalogCalculator() {
+  const numbers = [
+    ['prep', 'Подготовка, ₽'], ['sample', 'Образец, ₽'], ['test', 'Испытания, ₽'],
+    ['units', 'Количество изделий'], ['each', 'Затраты на изделие, ₽']
+  ];
+  render(`<a href="#/guide">← Проработка решения</a><h1>Оценка затрат</h1>
+    <section class="panel"><p>Рассчитайте сценарий по своим допущениям. Стоимость и сроки уточняются с представителем.</p>
+      <form id="catalog-economy"><div class="grid">${numbers.map(([key, label]) => `<label>${label}<input name="${key}" type="number" min="0" max="100000000" step="${key === 'units' ? '1' : '0.01'}" required></label>`).join('')}</div>
+      <button type="submit">Рассчитать</button></form>
+      <p id="catalog-total" role="status"></p>
+    </section>`);
+  document.querySelector('#catalog-economy').onsubmit = event => {
+    event.preventDefault();
+    const data = new FormData(event.currentTarget);
+    const cost = key => Number(data.get(key));
+    const setup = cost('prep') + cost('sample') + cost('test');
+    const units = cost('units');
+    const total = setup + units * cost('each');
+    document.querySelector('#catalog-total').textContent = 'Разовые затраты: ' + money(setup) + '. Общая оценка: ' + money(total) + (units ? '. На одно изделие: ' + money(total / units) : '') + '.';
+  };
+}
+
+async function publicRoute(view, parts, currentGeneration) {
+  if (view === '') await catalogHome(currentGeneration);
+  else if (view === 'catalog' || view === 'favorites') await catalogListing(view === 'favorites', currentGeneration);
+  else if (view === 'product' && parts[1]) await catalogDetail(parts[1], currentGeneration);
+  else if (view === 'compare') await catalogCompare(parts, currentGeneration);
+  else if (view === 'first-sale') firstSale();
+  else if (view === 'rights') {render('<h1>Расчёт лицензионного предложения</h1><section class="panel">'+rightsMarkup()+'</section>');bindRightsCalc();}
+  else if (view === 'calculator') renderCatalogCalculator();
+  else if (view === 'guide') {
+    render(`<h1>Проработка решения</h1><p>Пять шагов от задачи до первой проверки. Рабочий план по конкретному решению можно открыть из заявки.</p>
+      <div class="grid">${catalogGuide.map(([title, copy]) => `<section class="panel"><h2>${title}</h2><p>${copy}</p></section>`).join('')}</div>
+      <div class="actions"><a class="button" href="#/catalog">Подобрать решение</a><a class="button secondary" href="#/calculator">Оценить затраты</a></div>`);
+  } else if (view === 'about') {
+    render(`<article class="panel"><h1>О сервисе</h1>
+      <p>ОРБИТА помогает найти промышленную разработку, сравнить решения и обсудить поставку, использование технологии или её адаптацию.</p>
+      <h2>Как работает пилот</h2><p>Продавец отправляет карточку на проверку. После одобрения она появляется в каталоге. Переписка по заявке доступна заказчику, представителю разработки и оператору.</p>
+      <h2>Сведения в карточках</h2><p>Примеры отмечены в каталоге. Параметры и условия уточняют у представителя, применимость проверяют для задачи заказчика.</p>
+      <h2>Доступ к заявке</h2><p>Сохраните личную ссылку, чтобы продолжить обсуждение с другого устройства. Избранное и список для сравнения хранятся в текущем браузере. В заявках и сообщениях используйте тестовые данные.</p>
+      <div class="actions"><a class="button" href="#/catalog">Открыть каталог</a><a class="button secondary" href="#/guide">Проработка решения</a></div>
+    </article>`);
+  } else return false;
+  return true;
+}
+
+const firstSaleKey = () => storageKey + ':first-sale';
+function readFirstSale(){
+  try { return JSON.parse(localStorage.getItem(firstSaleKey())) || {}; } catch { return {}; }
+}
+function firstSalePlan(d){
+  const steps = [];
+  if (!d.name.trim() || !d.task.trim()) steps.push('Запишите рабочее название и одно действие, которое выполняет разработка. Начните со слов «помогает предприятию…».');
+  if (d.proof !== 'tested') steps.push(d.proof==='sample'?'Есть образец. Запишите, какую проверку он уже прошёл, при каких условиях и где сохранён результат.':'Определите, что можно показать: описание, макет или образец. Подготовьте одну проверку с измеримым результатом.');
+  if (d.rights !== 'known') steps.push('Выясните у автора или в организации, кому принадлежат права и кто вправе разрешить публикацию. До ответа оставьте разработку в личном черновике.');
+  if (d.intent==='transfer') steps.push('Для полной передачи права подготовьте перечень объектов, подтверждение прав и действующих ограничений. Обсудите условия отчуждения со специалистом.');
+  else if (d.intent==='supply') steps.push('Для поставки уточните изготовителя, доступную партию, себестоимость и срок изготовления.');
+  else if (d.intent==='license') steps.push('Для лицензии опишите, что покупателю разрешат делать, где и как долго. Уточните, входит ли обучение и передача документации.');
+  else steps.push('Сравните два варианта: самому выпускать и поставлять изделия или разрешить другой компании их производство. При сомнении начните с консультации.');
+  if (d.price==='unknown') steps.push('Цена пока открыта. Попросите у экономиста прошлое предложение с похожими правами, а у заказчика — предполагаемый объём использования. Зафиксируйте источники.');
+  else if(d.price==='published') steps.push('Приложите действующий прайс или предложение владельца и проверьте дату, права и состав включённых услуг.');
+  else steps.push('Проверьте, совпадают ли у договора-аналога предмет, срок и поддержка. Запишите, чем они отличаются.');
+  return steps;
+}
+function firstSale(){
+  const draft=readFirstSale();
+  const pick=(key,label,options)=>`<label>${label}<select name="${key}">${options.map(([val,txt])=>`<option value="${val}" ${draft[key]===val?'selected':''}>${txt}</option>`).join('')}</select></label>`;
+  render(`<a href="#/">← Витрина</a><section class="first-intro"><h1>Первая продажа разработки</h1><p>Начните с того, что уже знаете. Получите черновик карточки и список вопросов для подготовки предложения.</p></section><div class="first-layout"><form id="first-sale" class="panel">
+    ${field('name','Как вы называете разработку?','text',draft.name||'',false)}
+    ${area('task','Кому и в чём она может помочь?',draft.task||'',false)}
+    ${pick('proof','Что уже есть?',[['idea','Пока идея или описание'],['sample','Есть образец'],['tested','Есть результаты испытаний']])}
+    ${pick('rights','Известен правообладатель?',[['unknown','Пока выясняю'],['known','Да, известно, кому принадлежат права']])}
+    ${pick('intent','Что хотите предложить?',[['unsure','Помогите выбрать'],['supply','Поставлять продукцию'],['license','Дать разрешение на использование'],['transfer','Полностью передать исключительное право']])}
+    ${pick('price','На чём можно основывать цену?',[['unknown','Цены и договоров пока нет'],['analog','Есть договор с платой за единицу'],['published','Есть цена от владельца']])}
+    <button type="submit">Составить план подготовки</button><p class="muted small">Черновик хранится в этом браузере. Вводите только открытые сведения.</p></form><section class="panel" id="first-plan" aria-live="polite"><h2>Ваш план подготовки</h2><p>Выберите, что известно о разработке. Можно начать даже без названия и цены.</p></section></div>`);
+  const formEl=document.getElementById('first-sale'),plan=document.getElementById('first-plan');
+  function draw(){
+    const d=Object.fromEntries(new FormData(formEl)), steps=firstSalePlan(d);
+    plan.innerHTML=`<h2>Что подготовить дальше</h2><ol>${steps.map(s=>'<li>'+esc(s)+'</li>').join('')}</ol><button class="secondary" id="first-download">Скачать план</button> <a class="button" href="#/start">Продолжить в кабинете</a>${d.price==='analog'&&d.intent==='license'?'<p><a href="#/rights">Рассчитать эквивалент по известной ставке →</a></p>':''}`;
+    document.getElementById('first-download').onclick=()=>download('План подготовки разработки.txt',[d.name||'Разработка без названия',d.task,...steps].join('\n\n'));
+  }
+  function saveLocal(){try{localStorage.setItem(firstSaleKey(),JSON.stringify(Object.fromEntries(new FormData(formEl))));}catch{notify('Хранение недоступно. Скачайте план.');}}
+  formEl.oninput=()=>{saveLocal();if(plan.querySelector('ol'))draw();};
+  formEl.onsubmit=e=>{e.preventDefault();saveLocal();draw();plan.scrollIntoView({block:'nearest'});};
+  if(draft.proof)draw();
+}
+function importFirstSale(f){
+ const d=readFirstSale();if(!d.proof)return;
+ const mapped={name:d.name,title:d.task,price:d.price==='unknown'?'Условия после уточнения задачи и объёма':'',readiness:({idea:'Описание',sample:'Есть образец',tested:'Есть результаты испытаний'})[d.proof]};
+ for(const [k,v] of Object.entries(mapped)){const e=f.elements.namedItem(k);if(v&&e&&(e.value.trim()===''||(k==='readiness'&&e.defaultValue===e.value)))e.value=v;}
+ if(d.intent==='transfer'&&!f.elements.delivery.value)f.elements.delivery.value='Консультация по полной передаче исключительного права. Условия отчуждения обсуждаются отдельно.';
+ if(d.rights==='unknown'&&!f.elements.owner.value)f.elements.owner.placeholder='Выясните владельца прав перед публикацией';
+ const action=({supply:'buy',license:'license',unsure:'consult',transfer:'consult'})[d.intent];if(action)f.elements.namedItem('action-'+action).checked=true;
+ f.dispatchEvent(new Event('input',{bubbles:true}));notify('Известные сведения перенесены. Перед отправкой дополните карточку.');
+}
+</script><script>/* Identical checks for shared and offline workspaces. */
+globalThis.orbitaPayment = (() => {
+  const present = v => typeof v === 'string' && !!v.trim() && !/^(?:уточняется|уточнить|согласовать|по согласованию|неизвестно|не указан[оа]?|[-—?]+)[.!…]?$/iu.test(v.trim());
+  function mode(t){return t.payMode || (Number(t.rate)>0?'Доля выручки':'Разовый платёж');}
+  function missing(t){
+    const required={subject:'предмет',objectRef:'объект прав',method:'способы использования',territory:'территория',period:'срок лицензии',licenceKind:'вид лицензии',payment:'порядок расчётов'};
+    const gaps=Object.entries(required).filter(([k])=>!present(t[k])).map(([,l])=>l);
+    const pay=mode(t);
+    if(pay==='Разовый платёж'){
+      if(t.amount==null||t.amount===''||!Number.isFinite(Number(t.amount))||Number(t.amount)<0)gaps.push('сумма');
+    }else if(pay==='За единицу'||pay==='Доля выручки'){
+      const value=Number(pay==='За единицу'?t.unitFee:t.rate);
+      if(!Number.isFinite(value)||value<=0||(pay==='Доля выручки'&&value>100))gaps.push('положительная ставка');
+      if(!present(t.paymentBase))gaps.push(pay==='За единицу'?'единица выпуска':'база выручки');
+    }else gaps.push('форма оплаты');
+    return gaps;
+  }
+  function describe(t){
+    const pay=mode(t);
+    if(pay==='За единицу')return (t.unitFee||'[…]')+' ₽ за единицу: '+(t.paymentBase||'[…]');
+    if(pay==='Доля выручки')return (t.rate||'[…]')+' % от базы: '+(t.paymentBase||'[…]');
+    return (t.amount||'[…]')+' ₽, разовый платёж';
+  }
+  return {mode,missing,describe};
+})();
+</script><script>// Preparation of a fixed licence fee from documented per-unit royalties.
+const rightsInputs = [
+  ['unitRate','Вознаграждение за единицу, ₽','Договор-аналог, пункт и дата; чем сопоставимы права, срок и поддержка'],
+  ['annualUnits','Количество единиц в год','План выпуска заказчика, период и дата'],
+  ['years','Полных лет использования','Проект лицензии и срок действия прав'],
+  ['discount','Годовая ставка дисконтирования, %','Обоснование ставки для валюты, рисков и периода'],
+  ['annualCost','Расходы правообладателя в год, ₽','Смета сопровождения за год; ноль требует обоснования'],
+  ['initialCost','Разовые расходы правообладателя, ₽','Смета передачи документации и запуска']
+];
+function rightsMarkup(product='') {
+  return `<form id="rights-calc"><p>Ориентир разовой платы за лицензию по сопоставимой ставке за единицу. Объём и затраты одинаковы по годам, платежи — в конце года. Для отчуждения исключительного права нужна отдельная оценка.</p>
+  <label>Разработка и объём предоставляемых прав<input name="scope" maxlength="450" value="${esc(product)}" required></label>
+  ${rightsInputs.map(([key,label,hint])=>`<div class="grid"><label>${label}<input name="${key}" type="number" min="${key==='years'?1:0}" max="${key==='years'?100:key==='discount'?1000:1000000000}" step="${key==='years'?'1':'any'}" required></label><label>Основание<input name="${key}Source" placeholder="${hint}" maxlength="220" required></label></div>`).join('')}
+  <p>Методическая основа — <a href="https://rospatent.gov.ru/ru/commercialization" target="_blank" rel="noreferrer">материалы Роспатента и ФСО XI</a>.</p><p>Указывайте ссылки или реквизиты открытых материалов. Исходные данные расчёта остаются на этой странице.</p><button>Рассчитать платёж</button></form><div id="rights-result" role="status"></div>`;
+}
+function rightsCalculation(v){
+  const annual=v.unitRate*v.annualUnits, factor=v.discount===0?v.years:-Math.expm1(-v.years*Math.log1p(v.discount/100))/(v.discount/100);
+  const fee=annual*factor, costs=v.initialCost+v.annualCost*factor;
+  if (![annual,fee,costs].every(x=>Number.isFinite(x)&&x<=1e12)) throw Error('Суммы превышают диапазон расчёта.');
+  return {annual,fee,costs,net:fee-costs};
+}
+function rightsTextFile(name,paragraphs){
+  // RTF escapes all user-supplied text, including control words and braces.
+  const encode=value=>String(value).split('').map(ch=>{
+    const n=ch.charCodeAt(0);
+    if(ch==='\n')return '\\line ';
+    if('\\{}'.includes(ch))return '\\'+ch;
+    if(n>=128)return '\\u'+(n>32767?n-65536:n)+'?';
+    return n<32?' ':ch;
+  }).join('');
+  const contents='{\\rtf1\\ansi\\deff0{\\fonttbl{\\f0 Arial;}}\\uc1\\f0\\fs24 '+paragraphs.map(encode).join('\\par\n')+'}';
+  const url=URL.createObjectURL(new Blob([contents],{type:'application/rtf'}));
+  const a=document.createElement('a');a.href=url;a.download=name+'.rtf';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);
+}
+function bindRightsCalc(d=null){
+ const f=document.getElementById('rights-calc');if(!f)return;
+ const result=document.getElementById('rights-result');
+ const fmt=n=>n.toLocaleString('ru-RU',{maximumFractionDigits:2})+' ₽';
+ f.oninput=()=>result.replaceChildren();
+ f.onsubmit=e=>{
+  e.preventDefault();const fields=Object.fromEntries(new FormData(f));
+  if(Object.values(fields).some(x=>!String(x).trim())){result.textContent='Заполните значения и их основания.';return;}
+  const values=Object.fromEntries(rightsInputs.map(([k])=>[k,Number(fields[k])]));
+  let r;try{r=rightsCalculation(values);}catch(err){result.textContent=err.message;return;}
+  const rows=['Расчёт лицензионного предложения','Объект и права: '+fields.scope,...rightsInputs.map(([k,title])=>title+': '+fields[k]+'. Основание: '+fields[k+'Source']),
+   'Плата за год = ставка за единицу × годовой объём: '+fmt(r.annual),
+   'Эквивалент разового платежа = сумма годовых платежей, дисконтированных к началу срока: '+fmt(r.fee),
+   'Приведённые затраты владельца: '+fmt(r.costs),'Остаток до налогов: '+fmt(r.net),
+   'Расчёт для переговоров по данным пользователя. Прогноз выпуска, сопоставимость ставки и полномочия владельца требуют проверки.'];
+  result.innerHTML=`<h3>Ориентир разового платежа · ${fmt(r.fee)}</h3><p>Платежи за год · ${fmt(r.annual)}. Приведённые затраты · ${fmt(r.costs)}. Остаток правообладателя до налогов · ${fmt(r.net)}.</p><button type="button" id="rights-memo">Скачать обоснование для себя</button>${d?'<button type="button" id="rights-use">Перенести сумму и предмет в черновик условий</button>':''}`;
+  document.getElementById('rights-memo').onclick=()=>rightsTextFile('Обоснование лицензионного платежа',rows);
+  if(d)document.getElementById('rights-use').onclick=()=>{
+   const terms=document.getElementById('workspace-terms-form');if(!terms)return;
+   terms.elements.payMode.value='Разовый платёж';terms.elements.payMode.dispatchEvent(new Event('change'));terms.elements.amount.value=r.fee.toFixed(2);terms.elements.subject.value=fields.scope;terms.elements.payment.value='Предлагаемый разовый лицензионный платёж. Срок и порядок перечисления подлежат согласованию.';
+   terms.dispatchEvent(new Event('input',{bubbles:true}));terms.closest('details').open=true;terms.elements.amount.focus();
+  };
+ };
+}
+const licenceTerms={objectRef:'Объект прав и документ-основание',method:'Разрешённые способы использования',territory:'Территория',period:'Срок лицензии',licenceKind:'Вид лицензии',parties:'Стороны, полномочия и реквизиты',registration:'Госрегистрация и обязанности сторон, если применимо'};
+function prepareDealFile(d,v,kind){
+ const t=v.terms;
+ const lines=[kind,'Проект для проверки сторонами',d.ticket.number+' · версия условий '+v.number,
+  'Карточка: '+d.product.name,'Правообладатель по карточке: '+(d.product.owner||'требует уточнения'),'Организация заказчика: '+d.ticket.company,
+  'Формат обращения: '+(labels[d.ticket.action]||d.ticket.action),
+  'Статус рабочей версии: '+['seller','visitor'].map(k=>workspaceParty[k]+' — '+(v.accepted.includes(k)?'подтвердил':'ожидает')).join(', ')];
+ const val=key=>t[key]||'[требует заполнения]';
+ if(kind.startsWith('Проект'))lines.push(
+   '1. Предмет. Лицензиар предоставляет лицензиату право использования следующего объекта: '+val('objectRef')+'. Предмет обращения: '+val('subject')+'.',
+   '2. Пределы использования. Способы: '+val('method')+'. Вид лицензии: '+val('licenceKind')+'. Территория: '+val('territory')+'. Срок: '+val('period')+'. Ограничения: '+val('rights')+'.',
+   '3. Вознаграждение: '+orbitaPayment.describe(t)+'. Условия платежей: '+val('payment')+'. Плательщик: '+val('payer')+'. Налоговые условия: [согласовать].',
+   '4. Передача материалов. Объём: '+val('volume')+'. Способ: '+val('logistics')+'. Срок передачи: '+val('deadline')+'. Приёмка: '+val('acceptance')+'.',
+   '5. Действия по регистрации: '+val('registration')+'.',
+   '6. Стороны и полномочия: '+val('parties')+'.');
+ const fields=kind.startsWith('Проект')?{}:{...workspaceTermLabels,...(d.ticket.action==='license'?licenceTerms:{})};
+ for(const [key,name] of Object.entries(fields))lines.push(name+': '+(t[key]||'[заполнить или обосновать неприменимость]'));
+ if(kind==='Протокол переговоров' && d.ticket.action==='license')lines.push('Вознаграждение: '+orbitaPayment.describe(t));
+ if(kind.startsWith('Проект') && !t.payMode && t.rate)lines.push('Указанная в версии ставка: '+t.rate+' %. База начисления, отчётность и сочетание с разовой суммой: '+val('payment')+'.');
+ if(kind.startsWith('Проект'))lines.push('До подписания проверить принадлежность и срок прав, право распоряжения, налоги и порядок расчётов, документы передачи, конфиденциальность, ответственность, прекращение и регистрацию предоставления права при необходимости.','Лицензиар __________________    Лицензиат __________________');
+ else lines.push('Следующий шаг: сверить условия с уполномоченными представителями сторон.');
+ lines.push('Подтверждение версии в кабинете фиксирует ход обсуждения. Этот файл не подписан.');rightsTextFile(d.ticket.number+' — '+kind+' — '+v.number,lines);
+}
+</script><script>const workspaceProjectText = {
+  task: 'Задача', application: 'Применение', criteria: 'Критерии испытаний',
+  rights: 'Права и ограничения', decision: 'Решение о внедрении', notes: 'Заметки'
+};
+const workspaceProjectCosts = {
+  preparation: 'Подготовка, ₽', sample: 'Образец, ₽', testing: 'Испытания, ₽',
+  units: 'Количество изделий', unitCost: 'Цена за изделие, ₽'
+};
+const workspaceTermLabels = {
+  subject: 'Предмет', volume: 'Объём', deadline: 'Срок', acceptance: 'Критерии приёмки',
+  logistics: 'Логистика', rights: 'Права и ограничения', payment: 'Порядок оплаты',
+  amount: 'Сумма, ₽', rate: 'Ставка, %', payer: 'Плательщик'
+};
+const workspaceParty = { seller: 'Продавец', visitor: 'Покупатель' };
+
+function workspaceNumber(name, label, value) {
+  return `<label>${esc(label)}<input name="${name}" type="text" inputmode="decimal" maxlength="1000" value="${esc(value ?? '')}"></label>`;
+}
+
+function workspaceVersionMarkup(version) {
+  const confirmations = ['seller', 'visitor'].map(role =>
+    `${workspaceParty[role]} — ${version.accepted.includes(role) ? 'подтверждено' : 'ожидает подтверждения'}`
+  );
+  return `<p><strong>Версия ${version.number}</strong> · ${workspaceParty[version.author] || ''}</p>
+    <dl>${Object.entries(workspaceTermLabels).map(([key, label]) =>
+      `<dt>${esc(label)}</dt><dd>${esc(version.terms[key] || '—')}</dd>`).join('')}</dl>
+    <p>${esc(confirmations.join(' · '))}</p>`;
+}
+
+function workspaceTermsMarkup(d) {
+  const latest = d.versions.at(-1);
+  const party = d.role === 'seller' || d.role === 'visitor';
+  const initial = latest?.terms || { subject: d.product?.title, volume: d.ticket.quantity };
+  const license=d.ticket.action==='license';
+  const gaps=latest?(license?orbitaPayment.missing(latest.terms):(latest.terms.amount===''?['сумма']:[])):[];
+  const canAccept = party && latest && !gaps.length && !latest.accepted.includes(d.role);
+  return `<div id="workspace-terms-body">
+    <p>Подтверждение относится к рабочей версии условий и не заменяет подписание договора.</p>
+    ${latest ? workspaceVersionMarkup(latest) : '<p>Версий условий пока нет.</p>'}
+    ${canAccept ? '<form id="workspace-accept-form"><button type="submit">Подтвердить текущую версию</button></form>' : ''}
+    ${latest&&license?'<p>Вознаграждение: '+esc(orbitaPayment.describe(latest.terms))+'</p>':''}
+    ${party&&gaps.length?'<p>Для подтверждения дополните: '+esc(gaps.join(', '))+'.</p>':''}
+    ${latest ? '<button type="button" id="deal-protocol">Скачать протокол переговоров</button>':''}
+    ${latest && d.ticket.action==='license' ? '<button type="button" id="deal-agreement">Скачать проект лицензионного договора</button>':''}
+    ${latest && d.ticket.action==='license' ? '<dl>'+Object.entries(licenceTerms).map(([k,label])=>'<dt>'+label+'</dt><dd>'+esc(latest.terms[k]||'Требует уточнения')+'</dd>').join('')+'</dl>':''}
+    ${latest ? '<button id="workspace-terms-download" type="button">Скачать рабочий лист, не договор</button>' : ''}
+    ${d.versions.length > 1 ? `<details><summary>История версий</summary>${d.versions.slice(0,-1).reverse()
+      .map(version => `<section>${workspaceVersionMarkup(version)}</section>`).join('')}</details>` : ''}
+    ${party ? `<form id="workspace-terms-form">
+      <h3>${latest ? 'Предложить новую версию' : 'Предложить условия'}</h3>
+      ${license?'<label>Форма оплаты<select name="payMode">'+['Разовый платёж','За единицу','Доля выручки'].map(x=>'<option '+(orbitaPayment.mode(initial)===x?'selected':'')+'>'+x+'</option>').join('')+'</select></label>':''}
+      ${Object.entries(workspaceTermLabels).map(([key, label]) =>
+        ['amount','rate'].includes(key) ? workspaceNumber(key, label, initial[key]) : area(key, label, initial[key] ?? '', !license && key !== 'payer')
+      ).join('')}
+      ${license?workspaceNumber('unitFee','Ставка за единицу, ₽',initial.unitFee)+area('paymentBase','Единица выпуска или база выручки',initial.paymentBase||'',false):''}
+      ${d.ticket.action==='license'?Object.entries(licenceTerms).map(([k,label])=>area(k,label,initial[k]||'',false)).join(''):''}
+      <button type="submit">Отправить версию условий</button>
+    </form>` : '<p>Условия предлагают и подтверждают стороны обращения.</p>'}
+  </div>`;
+}
+
+function workspaceMarkup(d) {
+  return `${d.role==='seller' && d.ticket.action==='license' ? '<details class="panel"><summary>Обосновать цену лицензии</summary>'+rightsMarkup(d.product.name)+'</details>':''}<details class="panel">
+    <summary>План внедрения · 5 шагов</summary>
+    <button id="workspace-project-refresh" type="button">Загрузить сохранённый план (заменит введённое)</button>
+    <form id="workspace-project-form">
+      <h3>1. Задача</h3>${area('task', workspaceProjectText.task, d.project.task ?? '', false)}
+      <h3>2. Применимость</h3>${area('application', workspaceProjectText.application, d.project.application ?? '', false)}
+      ${area('criteria', workspaceProjectText.criteria, d.project.criteria ?? '', false)}
+      <h3>3. Права</h3>${area('rights', workspaceProjectText.rights, d.project.rights ?? '', false)}
+      <h3>4. Экономика</h3>
+      ${Object.entries(workspaceProjectCosts).map(([key, label]) => workspaceNumber(key, label, d.project[key])).join('')}
+      <p id="workspace-estimate" aria-live="polite"></p>
+      <h3>5. Первая проверка</h3>${area('decision', workspaceProjectText.decision, d.project.decision ?? '', false)}
+      ${area('notes', workspaceProjectText.notes, d.project.notes ?? '', false)}
+      <button type="submit">Сохранить план</button>
+      <p id="workspace-project-status" role="status" hidden></p>
+    </form>
+  </details>
+  <details class="panel"><summary>Условия сотрудничества</summary>
+    <button id="terms-update" type="button" hidden>Обновить условия</button>
+    ${workspaceTermsMarkup(d)}
+  </details>`;
+}
+
+function bindWorkspace(d, ticketId, token) {
+  const endpoint = '/api/tickets/' + ticketId;
+  bindRightsCalc(d);
+  const section = document.getElementById('workspace-section');
+  const active = () => section.isConnected;
+  const find = id => section.querySelector('#' + id);
+  const projectForm = find('workspace-project-form');
+  const estimate = find('workspace-estimate');
+  const projectStatus = find('workspace-project-status');
+  const projectRefresh = find('workspace-project-refresh');
+  const termsRefresh = find('terms-update');
+  function updateEstimate() {
+    const values = Object.keys(workspaceProjectCosts).map(key => {
+      const input = projectForm.elements.namedItem(key).value.trim().replace(',', '.');
+      return /^\d+(?:\.\d+)?$/.test(input) ? Number(input) : NaN;
+    });
+    const [preparation, sample, testing, units, unitCost] = values;
+    const total = preparation + sample + testing + units * unitCost;
+    estimate.textContent = 'Предварительный расчёт — ' +
+      (Number.isFinite(total) ? money(total) : 'нужны значения всех пяти полей');
+  }
+  projectForm.addEventListener('input', () => {
+    projectStatus.hidden = true;
+    updateEstimate();
+  });
+  updateEstimate();
+  projectRefresh.addEventListener('click', async () => {
+    projectRefresh.disabled = true;
+    try {
+      const current = await api(endpoint, token);
+      if (!active()) return;
+      if (current.revision >= d.revision) {
+        d.project = current.project;
+        d.revision = current.revision;
+        for (const key of [...Object.keys(workspaceProjectText), ...Object.keys(workspaceProjectCosts)]) {
+          projectForm.elements.namedItem(key).value = d.project[key] ?? '';
+        }
+        updateEstimate();
+        projectStatus.textContent = 'Загружен сохранённый план.';
+        projectStatus.hidden = false;
+      }
+    } catch (e) {
+      if (active()) error(e);
+    } finally {
+      if (active()) projectRefresh.disabled = false;
+    }
+  });
+  form('workspace-project-form', async (data, clientId) => {
+    const result = await api(endpoint + '/project', token, { clientId, revision: d.revision, data });
+    if (!active()) return;
+    d.project = result.project;
+    d.revision = result.revision;
+    projectStatus.textContent = 'План сохранён.';
+    projectStatus.hidden = false;
+  });
+
+  function redrawTerms(preserveDraft = false) {
+    const previousDraft = find('workspace-terms-form');
+    const dirty = preserveDraft && previousDraft?.dataset.dirty === 'true';
+    const values = dirty ? Array.from(new FormData(previousDraft)) : [];
+    find('workspace-terms-body').outerHTML = workspaceTermsMarkup(d);
+    bindTerms();
+    const newDraft = find('workspace-terms-form');
+    if (dirty && newDraft) {
+      for (const [key, value] of values) newDraft.elements.namedItem(key).value = value;
+      newDraft.elements.payMode?.dispatchEvent(new Event('change'));
+      newDraft.dataset.dirty = 'true';
+    }
+  }
+  termsRefresh.addEventListener('click', async () => {
+    termsRefresh.disabled = true;
+    try {
+      const current = await api(endpoint, token);
+      if (!active()) return;
+      if ((current.versions.at(-1)?.number ?? 0) >= (d.versions.at(-1)?.number ?? 0)) {
+        d.versions = current.versions;
+        redrawTerms(true);
+      }
+      termsRefresh.hidden = true;
+    } catch (e) {
+      if (active()) error(e);
+    } finally {
+      if (active()) termsRefresh.disabled = false;
+    }
+  });
+  const termsDetails = termsRefresh.closest('details');
+  termsDetails.addEventListener('toggle', () => {
+    if (active() && termsDetails.open && find('workspace-terms-form')?.dataset.dirty !== 'true') {
+      termsRefresh.click();
+    }
+  });
+
+  function bindTerms() {
+    const latest = d.versions.at(-1);
+    function updateTerms(version, preserveDraft = false) {
+      const index = d.versions.findIndex(item => item.id === version.id);
+      if (index === -1) d.versions.push(version);
+      else d.versions[index] = version;
+      redrawTerms(preserveDraft);
+    }
+    const termsForm = find('workspace-terms-form');
+    if (termsForm) {
+      const selector=termsForm.elements.payMode;
+      if(selector){
+        const sync=()=>{for(const [key,visible] of Object.entries({amount:selector.value==='Разовый платёж',rate:selector.value==='Доля выручки',unitFee:selector.value==='За единицу',paymentBase:selector.value!=='Разовый платёж'})){const el=termsForm.elements[key];el.disabled=!visible;el.closest('label').hidden=!visible;}};
+        selector.addEventListener('change',sync);sync();
+      }
+      termsForm.addEventListener('input', () => { termsForm.dataset.dirty = 'true'; });
+      form('workspace-terms-form', async (terms, clientId) => {
+        const result = await api(endpoint + '/terms', token, { clientId, baseVersion: latest?.number ?? 0, terms });
+        if (!active()) return;
+        updateTerms(result.version);
+      });
+    }
+    if (find('workspace-accept-form')) {
+      form('workspace-accept-form', async (_data, clientId) => {
+        const result = await api(endpoint + '/accept', token, { clientId, versionId: latest.id });
+        if (!active()) return;
+        updateTerms(result.version, true);
+      });
+    }
+    find('deal-protocol')?.addEventListener('click',()=>prepareDealFile(d,latest,'Протокол переговоров'));
+    find('deal-agreement')?.addEventListener('click',()=>prepareDealFile(d,latest,'Проект лицензионного договора'));
+    find('workspace-terms-download')?.addEventListener('click', () => {
+      download('orbita-terms-' + latest.number + '.txt', [
+        'ОРБИТА — рабочий лист, не договор',
+        `Обращение ${d.ticket.number || ticketId}. Версия ${latest.number}.`,
+        ...Object.entries(workspaceTermLabels).map(([key, label]) =>
+          `${label} — ${latest.terms[key] || '—'}`),
+        ...['seller','visitor'].map(role =>
+          `${workspaceParty[role]} — ${latest.accepted.includes(role) ? 'подтверждено' : 'ожидает подтверждения'}`)
+      ].join('\n'));
+    });
+  }
+  bindTerms();
+}
+</script><script>function renderCommercializationExample() {
+  const steps = [
+    ['Понять, что разработано', 'Описание сообщает, что покрытие предназначено для металлических поверхностей. Для предприятия ещё нужно определить подходящую деталь и рабочий режим.'],
+    ['Назвать задачу покупателя', 'Предприятию нужно защитить стальной кожух сушильной линии. Поверхность нагревается до 150 °C. Нужно уточнить длительность нагрева, число циклов и среду.'],
+    ['Определить, что проверить', 'На образце стали заказчика можно проверить совместимость покрытия, сцепление с поверхностью и состояние слоя после согласованных циклов нагрева. Критерии приёмки определяют до испытания.'],
+    ['Выбрать формат сотрудничества', 'Консультация помогает уточнить применимость. Образец нужен, если стороны хотят провести испытание. Поставка подходит, когда требуется готовое покрытие. Лицензию можно обсудить, если предприятие хочет производить покрытие самостоятельно.'],
+    ['Зафиксировать следующий шаг', 'Стороны согласуют исходные данные, ответственного за проверку и ожидаемый результат. Стоимость, сроки и права уточняют для выбранного формата.']
+  ];
+  render(`<div class="breadcrumb"><a href="#/">← Главная</a></div>
+    <section class="hero example-hero">
+      <div class="eyebrow">Условный пример для показа</div>
+      <h1>От разработки к предложению для предприятия</h1>
+      <p>Как ОРБИТА связывает описание результата интеллектуальной деятельности (РИД) с задачей заказчика, проверкой применимости и форматом сотрудничества.</p>
+    </section>
+    <section class="grid example-comparison" aria-label="Исходное описание и предложение">
+      <article class="panel">
+        <div class="eyebrow">Исходное техническое описание</div>
+        <h2>Термостойкое покрытие металлических поверхностей</h2>
+        <p>Из названия понятен тип разработки. Для решения о применении пока нет данных о детали, рабочем режиме и критериях проверки.</p>
+      </article>
+      <article class="panel example-offer">
+        <div class="eyebrow">Предложение для заказчика</div>
+        <h2>Проверить покрытие для стального кожуха</h2>
+        <p>Разберите условия работы кожуха при нагреве до 150 °C. Если условия подходят для проверки, согласуйте испытание на образце стали заказчика.</p>
+        <p><strong>Что получает заказчик</strong> — основу для решения о дальнейших испытаниях, поставке или обсуждении лицензии.</p>
+      </article>
+    </section>
+    <section class="panel example-process">
+      <h2>Пять шагов от описания до первого решения</h2>
+      <ol class="example-steps">${steps.map(([title, copy]) => `<li><h3>${title}</h3><p>${copy}</p></li>`).join('')}</ol>
+    </section>
+    <section class="grid example-check">
+      <article class="panel">
+        <h2>Вопросы покупателя</h2>
+        <ul>
+          <li>Какая сталь и как подготовлена поверхность?</li>
+          <li>Как долго кожух нагревается и сколько циклов проходит?</li>
+          <li>Какой образец нужен и по каким признакам примем результат?</li>
+          <li>Кто поставит покрытие или сможет предоставить права для собственного производства?</li>
+        </ul>
+      </article>
+      <article class="panel">
+        <h2>Границы примера</h2>
+        <p>Покрытие и режим работы взяты для иллюстрации. Температура 150 °C относится к условной задаче предприятия. В примере нет сведений о зарегистрированном РИД. Пригодность покрытия, характеристики, права и экономический эффект требуют проверки.</p>
+        <p>В прототипе уже можно пройти этот процесс от публикации карточки до обращения, переписки и согласования условий. Пользу для предприятий предстоит проверить на реальных задачах.</p>
+      </article>
+    </section>
+    <div class="actions example-actions"><a class="button" href="#/need">Описать свою задачу →</a><a class="button secondary" href="#/product/heat-shield">Открыть условную карточку покрытия →</a></div>`);
+}
+</script><script>const demandStatus={new:'Новая задача',review:'Уточняем задачу',proposed:'Предложены решения',closed:'Закрыта'};
+function demandEntry(){return `<section class="need-entry"><div><span class="eyebrow">Начните со своей задачи</span><h2>Не нашли подходящее решение?</h2><p>Опишите проблему предприятия. Оператор уточнит условия и предложит разработки для проверки.</p></div><a class="button" href="#/need">Описать задачу →</a></section>`;}
+function demandHref(d,operatorToken){return operatorToken?`#/admin/${operatorToken}/demand/${d.id}`:`#/demand/${d.id}/${d.token}`;}
+async function loadOperatorDemands(token,g){const d=await api('/api/admin/demands?room='+encodeURIComponent(room),token);if(g!==generation)return;stable('#operator-demands',d.demands.length?d.demands.map(x=>`<a class="ticket" href="${demandHref(x,token)}"><div><span class="tag ${x.status==='new'?'pending':''}">${demandStatus[x.status]}</span><h3>${esc(x.title)}</h3><p>${esc(x.number)} · ${esc(x.company)}</p></div><span>↗</span></a>`).join(''):'<div class="empty"><h3>Задач на подбор пока нет</h3><p>Предприятие может описать задачу без выбора карточки.</p></div>');}
+async function demandIndex(g){const rows=await Promise.all(state.demands.map(async x=>{try{const {demand:d}=await api('/api/demands/'+x.id,x.token);return `<a class="ticket" href="${demandHref(x)}"><div><span class="tag">${demandStatus[d.status]}</span><h3>${esc(d.title)}</h3><p>${esc(d.number)} · Подбор оператором</p></div><span>↗</span></a>`;}catch{return `<p class="notice">Задача ${esc(x.number||x.id.slice(0,8))} недоступна. Проверьте личную ссылку.</p>`;}}));if(g===generation)stable('#my-demands',rows.join('')||'<p class="muted">Пока нет задач на подбор. Можно описать проблему без выбора разработки.</p>');}
+async function demandRoute(view,parts,g){
+ if(view==='example'){renderCommercializationExample();return true;}
+ if(view==='need'){
+  render(`<a class="back" href="#/catalog">← В каталог</a><div class="eyebrow">От задачи предприятия — к разработке</div><h1>Расскажите, что нужно решить</h1><p>Знать название технологии необязательно. Оператор уточнит требования и предложит варианты из каталога. Подбор не подтверждает применимость — её проверяют отдельно.</p><div class="request-layout"><section class="panel"><button type="button" id="need-example" class="secondary compact">Заполнить пример задачи</button><form id="need-form">${field('company','Организация или название участника')}${field('title','Коротко: какую задачу нужно решить?')}${area('task','Где возникает проблема и в каких условиях?')}${area('criteria','По какому результату поймём, что задача решена?')}${area('constraints','Ограничения: размеры, материалы, режим, бюджет','',false)}<div class="split">${field('industry','Отрасль','text','Машиностроение',false)}${field('deadline','Желаемый срок','text','',false)}</div>${check('consent','Передать задачу оператору. Не указываю закрытые сведения или персональные данные.')}<button type="submit">Отправить задачу оператору →</button></form></section><aside class="panel"><h2>Как устроен подбор</h2><ol class="steps"><li>Вы описываете задачу и критерий успеха.</li><li>Оператор задаёт уточняющие вопросы.</li><li>Вы получаете до трёх вариантов с объяснением.</li><li>Выбираете решение и переходите к обсуждению с его представителем.</li></ol><a href="#/example">Посмотреть пример: от РИДа к предложению ↗</a><p class="muted small">Вашу задачу не публикуют в открытом каталоге и не рассылают продавцам автоматически.</p></aside></div>`);
+  document.querySelector('#need-form [name=criteria]').maxLength=700;document.querySelector('#need-form [name=constraints]').maxLength=700;document.querySelector('#need-form [name=title]').maxLength=180;document.querySelector('#need-form [name=company]').maxLength=100;document.querySelector('#need-example').onclick=()=>{const f=document.querySelector('#need-form');for(const[k,v]of Object.entries({company:'Предприятие — проверка',title:'Защитить стальной корпус от нагрева',task:'Стальной корпус оборудования нагревается до 150 °C. Нужно проверить способы защиты поверхности без изменения конструкции корпуса.',criteria:'Определить пригодный способ защиты и согласовать проверку на одном образце.',constraints:'Материал — сталь. Допустимую толщину и температурный режим уточним перед испытаниями.',industry:'Машиностроение',deadline:'Сначала техническое обсуждение'}))f.elements.namedItem(k).value=v;};
+  form('need-form',async(d,clientId)=>{const result=await api('/api/demands',null,{...d,room,clientId,consent:d.consent==='on'});remember('demands',{...result,name:d.title});if(g===generation)location.hash=`/demand/${result.id}/${result.token}`;});return true;
+ }
+ let id,token,operator=false;if(view==='demand'){id=parts[1];token=parts[2];}else if(view==='admin'&&parts[2]==='demand'){id=parts[3];token=parts[1];operator=true;}else return false;
+ let data=await api('/api/demands/'+id,token);if(g!==generation)return true;
+ const d=data.demand;if(!operator)remember('demands',{id,token,number:d.number,name:d.title});
+ const catalog=operator?(await api('/api/catalog?room='+encodeURIComponent(room))).products:[];if(g!==generation)return true;
+ render(`<a class="back" href="${operator?'#/admin/'+token:'#/requests'}">← ${operator?'Кабинет оператора':'Мои обращения'}</a><div class="page-head"><div><div class="eyebrow">${esc(d.number)} · ${operator?'Оператор':'Заказчик'}</div><h1>Подбор решения под задачу</h1></div><span id="demand-status" class="tag"></span></div><section class="panel"><h2>${esc(d.title)}</h2><p>${esc(d.company)}${d.industry?' · '+esc(d.industry):''}</p><dl><dt>Условия задачи</dt><dd>${esc(d.task)}</dd><dt>Критерий успеха</dt><dd>${esc(d.criteria)}</dd><dt>Ограничения</dt><dd>${esc(d.constraints||'Нужно уточнить')}</dd><dt>Срок</dt><dd>${esc(d.deadline||'Не указан')}</dd></dl></section>${operator?'':keepLink()}<div class="journey"><span>1. Задача</span><span>2. Уточнение</span><span>3. Варианты решения</span><span>4. Обсуждение с представителем</span></div>${operator?`<section class="panel"><h2>Подбор оператором</h2><p>Выберите до трёх опубликованных карточек и поясните, какие условия нужно проверить. Это ручной подбор по задаче.</p><form id="suggestions-form"><div class="suggestion-choices">${catalog.map(p=>`<label class="check"><input type="checkbox" name="candidate" value="${p.id}" ${data.suggestions.some(x=>x.id===p.id)?'checked':''}><span><strong>${esc(p.name)}</strong><small>${esc(p.title)}${p.example?' · Условный пример':''}</small></span></label>`).join('')||'<p>В этой подборке пока нет опубликованных решений. Сначала опубликуйте карточку продавца.</p>'}</div>${area('note','Почему эти варианты подходят для проверки? Что ещё неизвестно?')}<button type="submit">Предложить варианты заказчику</button></form><div class="actions"><button class="secondary compact" id="demand-review">Взять в работу</button><button class="secondary compact" id="demand-close">Закрыть задачу</button></div></section>`:''}<h2>Предложенные решения</h2><div id="demand-suggestions" class="grid"></div><h2>Связанные обращения</h2><div id="demand-links"></div><h2>Уточнение задачи</h2><p class="muted small" id="connection">Обновляется автоматически</p><div id="demand-messages" aria-live="polite"></div><section class="panel"><form id="demand-reply">${area('body','Ваше сообщение')}<button type="submit">Отправить сообщение</button></form><p class="muted small" id="demand-closed"></p></section>`);wireCopy();
+ const load=async()=>{const next=await api('/api/demands/'+id,token);if(g!==generation)return;data=next;document.querySelector('#demand-status').textContent=demandStatus[next.demand.status];const closed=next.demand.status==='closed';document.querySelector('#demand-reply button').disabled=closed;document.querySelector('#demand-reply textarea').disabled=closed;document.querySelector('#demand-closed').textContent=closed?'Задача закрыта. Оператор может вернуть её в работу.':'';if(operator)document.querySelector('#suggestions-form button').disabled=closed;
+  stable('#demand-messages',next.messages.length?next.messages.map(m=>`<div class="message ${m.role}"><small>${labels[m.role]} · ${new Date(m.createdAt).toLocaleString('ru-RU')}</small>${esc(m.body)}</div>`).join(''):'<p class="empty">Задача получена. Здесь можно уточнить требования и обсудить подбор.</p>');
+  stable('#demand-suggestions',next.suggestions.length?next.suggestions.map(p=>p.unavailable?'<section class="notice">Предложенная карточка сейчас недоступна. Запросите у оператора другой вариант.</section>':`<article class="panel"><span class="tag">${p.example?'Условный пример':'Карточка участника'}</span><h2>${esc(p.name)}</h2><p>${esc(p.title)}</p><p class="muted small">${esc(p.limits)}</p><div class="actions"><a class="button secondary compact" href="#/product/${p.id}">Подробнее</a>${!operator&&!closed?`<a class="button compact" href="#/apply/${p.id}/${p.actions.includes('consult')?'consult':p.actions[0]}?demand=${id}&access=${token}">Обсудить это решение →</a>`:''}</div></article>`).join(''):'<p class="empty">Оператор ещё не предложил варианты. При необходимости уточните исходные условия в переписке.</p>');
+  stable('#demand-links',next.links.map(l=>`<a class="ticket" href="${operator?'#/admin/'+token+'/ticket/'+l.id:'#/ticket/'+l.id+'/'+l.token}"><div><strong>${esc(l.number)}</strong><p>${esc(labels[l.status])} · обсуждение выбранного решения</p></div><span>↗</span></a>`).join('')||'<p class="muted">Появятся после отправки запроса по одному из предложенных решений.</p>');};
+ form('demand-reply',async(b,clientId,f)=>{await api('/api/demands/'+id+'/messages',token,{...b,clientId});if(g!==generation)return;f.reset();await load();});
+ if(operator){form('suggestions-form',async(b,clientId,f)=>{const productIds=new FormData(f).getAll('candidate');await api('/api/demands/'+id+'/suggestions',token,{clientId,productIds,note:b.note});if(g===generation){notify('Варианты переданы заказчику');await load();}});for(const[button,status]of [['demand-review','review'],['demand-close','closed']])document.getElementById(button).onclick=async()=>{try{await api('/api/demands/'+id+'/status',token,{status});if(g===generation)await load();}catch(e){if(g===generation)error(e);}};}
+ await load();if(g===generation)watch(load);return true;
+}
+</script><script>/* Shared transition rules for server and offline mode. Legacy closed tickets may be reopened by a representative. */
+const ticketLifecycle = {
+ labels: {review:'Принята в работу', rejected:'Отказ', cancelled:'Отмена заказчиком', success:'Успешное завершение'},
+ counts(tickets){
+  const counts={'Ожидают решения':0,'Приняты в работу':0,'Отказ':0,'Отменены':0,'Успешно завершены':0,'Архив без исхода':0};
+  const names={review:'Приняты в работу',cancelled:'Отменены',success:'Успешно завершены',rejected:'Отказ'};
+  for(const ticket of tickets){
+   const state=names[ticket.history?.at(-1)?.outcome] || (ticket.status==='closed'?'Архив без исхода':'Ожидают решения');
+   counts[state]++;
+  }
+  return counts;
+ },
+ transition(ticket,role,body,createdAt){
+  const outcome=body.outcome || (body.status==='review'?'review':'');
+  const fail=(status,message)=>{throw Object.assign(new Error(message),{status});};
+  if(role==='visitor' && outcome!=='cancelled')fail(403,'Заказчик может отменить только собственную заявку.');
+  if(role!=='visitor' && outcome==='cancelled')fail(403,'Отмена доступна заказчику.');
+  if(!Object.hasOwn(this.labels,outcome))fail(400,'Выберите исход обращения.');
+  const reason=String(body.reason||'').trim().slice(0,700);
+  if(outcome!=='review' && !reason)fail(400,'Укажите причину или результат завершения.');
+  const history=ticket.history || [];
+  const last=history.at(-1);
+  if(last?.outcome===outcome && last.role===role && last.reason===reason)return null;
+  if(ticket.status==='closed' && (last || outcome!=='review'))fail(409,'Обращение уже закрыто.');
+  if(outcome==='review' && history.some(e=>e.outcome==='review'))return null;
+  return {outcome,status:outcome==='review'?'review':'closed',reason,role,createdAt};
+ }
+};
+if(typeof module!=='undefined' && module.exports)module.exports=ticketLifecycle;
+</script><script>const app=document.querySelector('#app');
+const room=new URLSearchParams(location.search).get('room')||'avrora';
+const labels={buy:'Запросить поставку',license:'Обсудить лицензию',adapt:'Заказать адаптацию',consult:'Получить консультацию',new:'Новая заявка',review:'На рассмотрении',answered:'Есть ответ',closed:'Закрыто',pending:'На проверке оператора',published:'Опубликовано',rejected:'На доработке',visitor:'Заказчик',seller:'Продавец',operator:'Оператор'};
+const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>crypto.randomUUID();
+const money=n=>new Intl.NumberFormat('ru-RU',{style:'currency',currency:'RUB',maximumFractionDigits:0}).format(n);
+const field=(name,title,type='text',value='',required=true)=>`<label>${title}<input name="${name}" type="${type}" value="${esc(value)}" ${required?'required':''} ${type==='number'?'min="0" step="any"':'maxlength="500"'}></label>`;
+const area=(name,title,value='',required=true)=>`<label>${title}<textarea name="${name}" ${required?'required':''} maxlength="1800">${esc(value)}</textarea></label>`;
+const check=(name,title,checked=false)=>`<label class="check"><input type="checkbox" name="${name}" required ${checked?'checked':''}><span>${title}</span></label>`;
+const storageKey='orbita-review-offline:'+room;
+let state={favorites:[],compare:[],tickets:[],sellers:[],demands:[]};
+try{const v=JSON.parse(localStorage.getItem(storageKey)||'null');if(v)for(const k of Object.keys(state))if(Array.isArray(v[k]))state[k]=v[k].slice(0,200);}catch{}
+let generation=0,poll=null;
+function persist(){try{localStorage.setItem(storageKey,JSON.stringify(state));}catch{notify('Не удалось сохранить ссылки в браузере. Скопируйте личную ссылку.');}updateNav();}
+function updateNav(){document.querySelector('#fav-count').textContent=state.favorites.length;document.querySelector('#req-count').textContent=state.tickets.length+state.demands.length;}
+function notify(message){const el=document.querySelector('#toast');el.textContent=message;el.classList.add('visible');clearTimeout(notify.timer);notify.timer=setTimeout(()=>el.classList.remove('visible'),4500);}
+function remember(kind,entry){state[kind]=[entry,...state[kind].filter(x=>x.id!==entry.id)].slice(0,100);persist();}
+async function api(path,token,body){return offlineApi(path,token,body);}
+function render(html){app.innerHTML=html+'<div id="error" role="alert" hidden></div>';updateNav();window.scrollTo({top:0});}
+function error(e){let n=document.querySelector('#error');if(n){n.textContent=e.message;n.hidden=false;n.scrollIntoView({block:'nearest'});}else notify(e.message);}
+function stable(selector,html){const n=document.querySelector(selector);if(n&&n.dataset.snapshot!==html){n.innerHTML=html;n.dataset.snapshot=html;}}
+function watch(fn){const mounted=generation;poll=setInterval(()=>{if(mounted!==generation)return;if(!document.hidden)fn().catch(e=>{if(mounted===generation)document.querySelector('#connection')?.replaceChildren(document.createTextNode(e.message));});},4000);}
+function form(id,submit){const f=document.getElementById(id),mounted=generation;let clientId=uid();f.addEventListener('submit',async e=>{e.preventDefault();const b=f.querySelector('[type=submit]');if(b.disabled)return;b.disabled=true;document.querySelector('#error').hidden=true;try{await submit(Object.fromEntries(new FormData(f)),clientId,f);clientId=uid();}catch(e){if(f.isConnected&&mounted===generation)error(e);}finally{b.disabled=false;}});}
+function keepLink(){return `<div class="notice private-link"><strong>Личный доступ</strong><p>Ссылка открывает этот кабинет без пароля. Сохраните её и не передавайте другим участникам.</p><button class="secondary compact" id="copy">Скопировать личную ссылку</button><span id="copied" class="copy-status"></span></div>`;}
+function wireCopy(){document.querySelector('#copy')?.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(location.href);document.querySelector('#copied').textContent='Скопировано';}catch{document.querySelector('#copied').textContent='Скопируйте адрес из строки браузера';}});}
+function download(name,text){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+text],{type:'text/plain;charset=utf-8'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);}
+function ticketSla(t){if(t.firstResponseAt){const mins=Math.max(1,Math.round((Date.parse(t.firstResponseAt)-Date.parse(t.createdAt))/60000));return `<span class="tag sla-pill ${mins<=480?'sla-ok':'sla-warn'}">Ответ за ${mins<60?mins+' мин':Math.round(mins/60)+' ч'}</span>`;}const ageMin=Math.max(0,Math.round((Date.now()-Date.parse(t.createdAt))/60000));return `<span class="tag sla-pill ${ageMin>480?'sla-warn':''}">${ageMin>480?'SLA > 1 раб. дня':'Ждёт ответа (SLA ≤ 1 дн.)'}</span>`;}
+function ticketList(tickets,prefix){return tickets.length?tickets.map(t=>`<a class="ticket" href="${prefix+t.id}"><div><span class="tag ${t.status==='new'?'pending':''}">${esc(ticketLifecycle.labels[t.history?.at(-1)?.outcome] || labels[t.status])}</span> ${ticketSla(t)}<strong>${esc(t.number)} · ${esc(t.company)}</strong><p>${esc(t.productName||'')}${t.productName?' · ':''}${esc(labels[t.action])} · ${esc(t.quantity)}</p></div><span aria-hidden="true">↗</span></a>`).join(''):'<div class="empty"><h3>Пока нет обращений</h3><p>Новые запросы появятся здесь автоматически.</p></div>';}
+function sellerForm(p={},taskOptions=[]){return `<form id="product-form"><div class="split">${field('name','Название разработки','text',p.name||'')}${field('title','Какую задачу заказчика решает?','text',p.title||'')}</div>${catalogFilter('Категория задачи','taskGroup',[['Другая задача','Другая задача'],...taskOptions.map(t=>[t,t])],p.tasks?.[0]||'Другая задача')}${area('desc','Описание решения',p.desc||'')}<div class="split"><label>Тип решения<select name="kind">${['Материал','Изделие','Технология','Услуга'].map(x=>`<option ${p.kind===x?'selected':''}>${x}</option>`).join('')}</select></label>${field('industry','Отрасль применения','text',p.industry?.[0]||'Машиностроение')}${field('maker','Изготовитель (если известен)','text',p.maker||'',false)}${field('owner','Правообладатель','text',p.owner||'')}${field('readiness','Готовность решения','text',p.readiness||'Образец для испытаний')}</div>${area('spec','Характеристики — по одной на строку: параметр: значение',p.spec||'')}${area('uses','Где применяется',p.uses?.join('\n')||'',false)}<div class="split">${field('price','Стоимость или порядок расчёта','text',p.price||'')}${field('delivery','Сроки и следующий шаг','text',p.delivery||'')}</div>${area('limits','Ограничения и условия применения',p.limits||'')}<fieldset><legend>Доступные способы сотрудничества</legend>${['buy','license','adapt','consult'].map(a=>`<label class="check"><input type="checkbox" name="action-${a}" ${p.actions?.includes(a)?'checked':''}><span>${labels[a]}</span></label>`).join('')}</fieldset>${check('clearance','Имею право публиковать эти открытые сведения. Условные характеристики обозначены как примерные.')}<div class="actions"><button type="button" class="secondary" id="preview">Предпросмотр</button><button type="submit">${p.id?'Сохранить и отправить на повторную проверку':'Отправить оператору на проверку'} →</button></div><p class="muted small">Черновик сохраняется в этом браузере. Публичная карточка появится после одобрения оператора.</p><div id="saved" role="status"></div></form><section id="preview-area" hidden class="notice"></section>`;}
+function productPayload(f){const d=Object.fromEntries(new FormData(f));return {...d,actions:['buy','license','adapt','consult'].filter(a=>d['action-'+a]==='on'),clearance:d.clearance==='on',room};}
+async function sellerView(id,token,g,editId){const [data,catalog]=await Promise.all([api('/api/sellers/'+id,token),loadCatalog()]);const taskOptions=[...new Set(catalog.filter(p=>p.example).flatMap(p=>p.tasks))];if(g!==generation)return;remember('sellers',{id,token,name:data.seller.name});const selected=editId?data.products.find(p=>p.id===editId):null;if(editId&&!selected)throw Error('Карточка не найдена в вашем кабинете.');render(`<div class="page-head"><div><div class="eyebrow">Продавец · ${esc(data.seller.name)}</div><h1>${selected?'Редактирование карточки':'Кабинет разработчика'}</h1><a href="#/rights">Рассчитать платёж за лицензию →</a></div><a class="button secondary" href="#/catalog">Открыть каталог ↗</a></div>${keepLink()}<div class="journey"><span class="active">1. Карточка</span><span>2. Проверка оператором</span><span>3. Публикация</span><span>4. Обращения</span></div><details class="panel" ${!data.products.length||selected?'open':''}><summary>${selected?'Изменить сведения':'Создать новую карточку'}</summary><p>Опишите задачу предприятия и способ сотрудничества. Не публикуйте секретные сведения.</p>${!selected?'<div class="quick-chips demo-presets"><span class="muted small">Быстро заполнить поля (для демонстрации):</span><button type="button" class="secondary compact" data-preset="panel">Композитная панель (≥ 240 °C)</button><button type="button" class="secondary compact" data-preset="sensor">Датчик вибрации (RS-485)</button><button type="button" class="secondary compact" data-preset="filter">Мембранный фильтр воды</button></div>':''}${!selected&&readFirstSale().proof?'<button type="button" id="first-import" class="secondary">Перенести сведения из плана</button>':''}${sellerForm(selected||{},taskOptions)}</details><h2>Мои разработки</h2><div id="own-products"></div><h2>Входящие обращения</h2><p id="connection" class="muted small">Обновляется автоматически</p><div id="inbox"></div>`);wireCopy();const f=document.querySelector('#product-form'),draftKey=storageKey+':draft:'+id+':'+(editId||'new');if(!selected){try{const draft=JSON.parse(localStorage.getItem(draftKey)||'null');if(draft)for(const [k,v]of Object.entries(draft)){const e=f.elements.namedItem(k);if(e){if(e.type==='checkbox')e.checked=Boolean(v);else e.value=v;}}}catch{}}
+ f.addEventListener('input',()=>{try{const d={};for(const e of f.elements)if(e.name&&e.name!=='clearance')d[e.name]=e.type==='checkbox'?e.checked:e.value;localStorage.setItem(draftKey,JSON.stringify(d));}catch{}});
+ document.querySelector('#first-import')?.addEventListener('click',()=>importFirstSale(f));
+ const demoPresets={
+  panel:{name:'Композитная теплозащитная панель КП-240 (демо)',title:'Защитить корпус оборудования от нагрева до 240 °C',taskGroup:'Защитить оборудование от нагрева',desc:'Создано для демонстрации. Лёгкая композитная панель для снижения массы и теплозащиты корпусов промышленного оборудования.',kind:'Технология',industry:'Машиностроение',owner:data.seller.name,readiness:'Демонстрационный образец',spec:'Рабочая температура: до 240 °C\nСнижение массы: до 25%\nСтатус: создано для демонстрации',uses:'Защитные кожухи и корпуса промышленного оборудования',price:'12 000 ₽ за образец или лицензия по согласованию',delivery:'10 рабочих дней на образец; обсуждение лицензии',limits:'Создано для демонстрации. Перед промышленным применением требуются испытания на оборудовании заказчика.',actions:['buy','license','consult']},
+  sensor:{name:'Промышленный датчик вибрации ДВ-485 (демо)',title:'Контролировать вибрацию подшипников и агрегатов',taskGroup:'Контролировать вибрацию оборудования',desc:'Создано для демонстрации. Вибродатчик в защищённом корпусе с цифровым выходом для непрерывного мониторинга промышленных узлов.',kind:'Изделие',industry:'Приборостроение',owner:data.seller.name,readiness:'Опытная партия',spec:'Интерфейс: RS-485\nСтепень защиты: IP-67\nРабочая температура: до 120 °C',uses:'Насосные станции, редукторы, станки и компрессоры',price:'18 500 ₽ за комплект образца (учебное предложение)',delivery:'12 рабочих дней; возможна доработка под ТЗ',limits:'Создано для демонстрации. Не предназначен для взрывоопасных зон без дополнительной сертификации.',actions:['buy','adapt','consult']},
+  filter:{name:'Мембранный модуль очистки воды МФ-500 (демо)',title:'Очистить техническую воду от мелких частиц на производстве',taskGroup:'Очистить техническую воду',desc:'Создано для демонстрации. Модульная мембранная установка тонкой очистки оборотной воды для промышленных цехов.',kind:'Изделие',industry:'Энергетика',owner:data.seller.name,readiness:'Серийный образец',spec:'Производительность: до 500 л/ч\nТонкость фильтрации: 0,1 мкм\nРабочая температура: до 65 °C',uses:'Замкнутые контуры охлаждения и промывочные линии',price:'14 000 ₽ за опытный модуль или лицензия на выпуск',delivery:'10 рабочих дней на поставку образца',limits:'Создано для демонстрации. Не применяется для агрессивных кислотных сред без подбора мембраны.',actions:['buy','license','consult']}
+ };
+ document.querySelectorAll('[data-preset]').forEach(btn=>btn.addEventListener('click',()=>{
+  const pr=demoPresets[btn.dataset.preset];if(!pr)return;
+  Object.entries(pr).forEach(([k,v])=>{if(k==='actions')return;const el=f.elements.namedItem(k);if(el)el.value=v;});
+  ['buy','license','adapt','consult'].forEach(a=>{if(f.elements['action-'+a])f.elements['action-'+a].checked=pr.actions.includes(a);});
+  if(f.elements['clearance'])f.elements['clearance'].checked=true;
+  f.dispatchEvent(new Event('input'));
+  notify('Поля заполнены пресетом (для демонстрации). Вы можете изменить их или сразу отправить карточку на проверку.');
+ }));
+ document.querySelector('#preview').onclick=()=>{const d=productPayload(f),n=document.querySelector('#preview-area');n.hidden=false;n.innerHTML=`<span class="eyebrow">Предпросмотр · ещё не опубликовано</span><h2>${esc(d.name||'Название разработки')}</h2><h3>${esc(d.title)}</h3><p>${esc(d.desc)}</p><dl><dt>Характеристики</dt><dd>${esc(d.spec)}</dd><dt>Стоимость</dt><dd>${esc(d.price)}</dd><dt>Следующий шаг</dt><dd>${esc(d.delivery)}</dd><dt>Ограничения</dt><dd>${esc(d.limits)}</dd></dl>`;n.scrollIntoView({behavior:'smooth',block:'start'});};
+ form('product-form',async(_,clientId)=>{const payload=productPayload(f);if(!payload.actions.length)throw Error('Выберите хотя бы один способ сотрудничества.');await api('/api/sellers/'+id+'/products'+(selected?'/'+selected.id:''),token,{...payload,clientId});try{localStorage.removeItem(draftKey);}catch{}if(g!==generation)return;notify('Карточка отправлена оператору. После одобрения она появится в каталоге.');location.hash=`/seller/${id}/${token}`;if(!selected)await route();});
+ const load=async()=>{const d=await api('/api/sellers/'+id,token);if(g!==generation)return;stable('#own-products',d.products.length?d.products.map(p=>`<article class="panel compact-panel"><div class="page-head"><div><span class="tag ${p.status==='pending'?'pending':''}">${esc(labels[p.status])}</span><h3>${esc(p.name)}</h3><p>${esc(p.title)}</p></div><a class="button secondary compact" href="#/seller/${id}/${token}/edit/${p.id}">Редактировать</a></div>${p.reviewNote?`<div class="notice">Комментарий оператора: ${esc(p.reviewNote)}</div>`:''}${p.status==='published'?`<a href="#/product/${p.id}">Посмотреть публичную карточку ↗</a>`:''}</article>`).join(''):'<div class="empty">Ваши карточки появятся здесь после отправки.</div>');stable('#inbox',ticketList(d.tickets.map(t=>({...t,productName:d.products.find(p=>p.id===t.productId)?.name})),`#/seller/${id}/${token}/ticket/`));};await load();if(g===generation)watch(load);}
+async function operatorView(token,g){render(`<div class="page-head"><div><div class="eyebrow">Оператор платформы</div><h1>Проверка и сопровождение</h1></div><a class="button secondary" href="#/catalog">Открыть каталог ↗</a></div>${keepLink()}<div class="stats" id="operator-stats"></div><section class="panel compact-panel" id="operator-metrics"></section><section class="notice">Проверьте достаточность описания и допустимость открытой публикации. Одобрение карточки не подтверждает её характеристики и права. Для отказа напишите, что нужно исправить.</section><h2>Задачи предприятий на подбор</h2><div id="operator-demands"></div><h2>Карточки на проверке</h2><label class="inline-label">Показать<select id="moderation-filter"><option value="pending">Ожидают решения</option><option value="published">Опубликованные</option><option value="rejected">На доработке</option><option value="all">Все карточки участников</option></select></label><p id="connection" class="muted small">Обновляется автоматически</p><div id="moderation"></div><h2>Обращения участников</h2><div id="inbox"></div>`);wireCopy();const load=async()=>{const d=await api('/api/admin?room='+encodeURIComponent(room),token);if(g!==generation)return;const products=d.products.filter(p=>!p.example),filter=document.querySelector('#moderation-filter').value,shown=products.filter(p=>filter==='all'||p.status===filter);stable('#operator-stats',`<div><strong>${products.filter(p=>p.status==='pending').length}</strong><span>Ждут проверки</span></div><div><strong>${products.filter(p=>p.status==='published').length}</strong><span>Опубликовано</span></div>${Object.entries(ticketLifecycle.counts(d.tickets)).map(([label,count])=>'<div><strong>'+count+'</strong><span>'+label+'</span></div>').join('')}`);const m=d.metrics||{};stable('#operator-metrics',`<h3>Продуктовая аналитика и SLA</h3><div class="stats metrics-row"><div><strong>${m.searches||0}</strong><span>Поисков</span></div><div><strong>${m.emptySearches||0}</strong><span>Пустых выдач</span></div><div><strong>${m.productViews||0}</strong><span>Просмотров</span></div><div><strong>${m.summaryCopies||0}</strong><span>Копирований сводки</span></div><div><strong>${m.avgFirstResponseMinutes!=null?(m.avgFirstResponseMinutes<60?m.avgFirstResponseMinutes+' мин':Math.round(m.avgFirstResponseMinutes/60)+' ч'):'—'}</strong><span>Ср. первый ответ</span></div></div>${m.recentEmptyQueries?.length?`<p class="muted small">Запросы без выдачи (дефицит каталога): ${m.recentEmptyQueries.map(q=>'<code>'+esc(q)+'</code>').join(', ')}</p>`:'<p class="muted small">Ориентир первичного ответа (SLA) — ≤ 1 рабочего дня. Пустых поисковых запросов пока не зафиксировано.</p>'}`);stable('#moderation',shown.length?shown.map(p=>`<article class="panel"><span class="tag ${p.status==='pending'?'pending':''}">${esc(labels[p.status])}</span><h2>${esc(p.name)}</h2><h3>${esc(p.title)}</h3><p>${esc(p.desc)}</p><dl><dt>Характеристики</dt><dd>${esc(p.spec)}</dd><dt>Стоимость</dt><dd>${esc(p.price)}</dd><dt>Внедрение</dt><dd>${esc(p.delivery)}</dd><dt>Ограничения</dt><dd>${esc(p.limits)}</dd><dt>Продавец</dt><dd>${esc(p.maker)}</dd><dt>Правообладатель</dt><dd>${esc(p.owner||p.maker)}</dd><dt>Маршруты</dt><dd>${p.actions.map(a=>esc(labels[a])).join(' · ')}</dd></dl>${p.reviewNote?`<p class="notice">${esc(p.reviewNote)}</p>`:''}<label>Комментарий для доработки<textarea id="reason-${p.id}" maxlength="700" placeholder="Что нужно уточнить или исправить?"></textarea></label><div class="actions">${p.status!=='published'?`<button data-moderate="${p.id}" data-revision="${p.revision}" data-status="published">Одобрить и опубликовать</button>`:''}${p.status!=='rejected'?`<button class="danger" data-moderate="${p.id}" data-revision="${p.revision}" data-status="rejected">${p.status==='published'?'Снять с публикации':'Вернуть на доработку'}</button>`:''}</div></article>`).join(''):'<div class="empty"><h3>Очередь пуста</h3><p>Карточка появится здесь после отправки продавцом.</p></div>');stable('#inbox',ticketList(d.tickets.map(t=>({...t,productName:d.products.find(p=>p.id===t.productId)?.name})),`#/admin/${token}/ticket/`));document.querySelectorAll('[data-moderate]').forEach(b=>b.onclick=async()=>{const reason=document.getElementById('reason-'+b.dataset.moderate).value.trim();if(b.dataset.status==='rejected'&&reason.length<5){error(Error('Напишите, что нужно доработать в карточке.'));return;}b.disabled=true;try{await api('/api/products/'+b.dataset.moderate+'/moderation',token,{status:b.dataset.status,reason,revision:Number(b.dataset.revision)});notify(b.dataset.status==='published'?'Карточка опубликована в общем каталоге':'Карточка возвращена продавцу с комментарием');await load();}catch(e){error(e);}finally{b.disabled=false;}});await loadOperatorDemands(token,g);};document.querySelector('#moderation-filter').onchange=load;await load();if(g===generation)watch(load);}
+async function requestView(productId,action,g){if(typeof trackEvent==='function')trackEvent('ticket_start',{productId});const {product:p}=await api('/api/products/'+productId+'?room='+encodeURIComponent(room));const query=new URLSearchParams(location.hash.split('?')[1]||'');const demandRef=query.get('demand')&&query.get('access')?{id:query.get('demand'),token:query.get('access')}:null;const source=demandRef?(await api('/api/demands/'+demandRef.id,demandRef.token)).demand:null;if(g!==generation)return;if(!p.actions.includes(action))throw Error('Этот способ сотрудничества недоступен.');if(action==='buy' && p.offers?.[0]?.unitPrice){await readyOrder(p,demandRef,g);return;}const guides={buy:'Укажите количество, условия применения и желаемый срок поставки.',license:'Укажите способ использования, территорию и срок, на которые нужны права.',adapt:'Опишите исходное решение, целевые параметры и критерий успешной доработки.',consult:'Опишите вопрос, условия применения и результат, который хотите получить.'};render(`<a class="back" href="#/product/${p.id}">← К карточке решения</a><div class="eyebrow">${esc(labels[action])}</div><h1>От решения — к вашей задаче</h1><div class="request-layout"><section class="panel"><h2>${esc(p.name)}</h2><p>${guides[action]}</p>${p.example?'<div class="notice">Это условная карточка. Запрос получит оператор показа, а не указанное вымышленное предприятие.</div>':''}<form id="request-form">${field('company','Организация или название участника')}${field('quantity',action==='buy'?'Количество и единицы измерения':'Масштаб применения / ожидаемый результат','text',action==='buy'?'1 образец':'')}${area('message','Задача и условия применения')}${action==='adapt'?`${field('base','Исходное решение или аналог')}${field('purpose','Назначение доработки')}${field('spec','Целевые характеристики')}`:''}${field('deadline','Желаемый срок','text','',false)}${check('consent','Передать обращение продавцу и оператору. Не указываю закрытые сведения или персональные данные.')}<button type="submit">Отправить запрос →</button></form></section><aside class="panel"><span class="eyebrow">Что произойдёт дальше</span><ol class="steps"><li>Обращение получит номер.</li><li>Продавец и оператор увидят вашу задачу.</li><li>Ответ появится в вашем личном кабинете.</li><li>При необходимости вы заполните план внедрения и уточните условия.</li></ol><p class="muted small">Заявка запускает обсуждение. Права, оплата и договор оформляются отдельно.</p></aside></div>`);if(source){const f=document.querySelector('#request-form');f.elements.message.maxLength=5000;f.elements.company.value=source.company;f.elements.quantity.value='Уточнить по задаче '+source.number;f.elements.message.value=source.title+'\n'+source.task+'\nКритерий успеха: '+source.criteria+(source.constraints?'\nОграничения: '+source.constraints:'');f.elements.deadline.value=source.deadline||'';if(action==='adapt'){f.elements.base.value='По задаче '+source.number;f.elements.purpose.value=source.title;f.elements.spec.value=source.criteria;}f.insertAdjacentHTML('afterbegin','<div class="notice">Требования перенесены из задачи '+esc(source.number)+'. Проверьте и при необходимости уточните их.</div>');}form('request-form',async(d,clientId)=>{let t=await api('/api/tickets',null,{...d,clientId,productId:p.id,action,demandRef,consent:d.consent==='on',brief:{base:d.base||'',purpose:d.purpose||'',spec:d.spec||'',deadline:d.deadline||''}});remember('tickets',{...t,name:p.name});if(g===generation)location.hash=`/ticket/${t.id}/${t.token}`;});}
+async function conversation(ticketId,token,back,g){let d=await api('/api/tickets/'+ticketId,token);if(g!==generation)return;if(d.role==='visitor')remember('tickets',{id:ticketId,token,number:d.ticket.number,name:d.product.name});render(`<a class="back" href="${back}">← ${d.role==='visitor'?'Мои обращения':'Кабинет'}</a><div class="page-head"><div><div class="eyebrow">${esc(d.ticket.number)} · ${esc(labels[d.role])} · Уровень 3</div><h1>От запроса к внедрению</h1></div><span class="tag" id="ticket-status"></span></div><div class="notice level-note"><strong>Уровень 3 · Закрытый контур переговоров:</strong> стороны идентифицируются до подписания NDA. Сам NDA не открывает конструкторскую документацию автоматически — состав и цель раскрытия разрешает правообладатель.</div>${d.sourceDemand?`<div class="notice">Из задачи ${esc(d.sourceDemand.number)}: ${esc(d.sourceDemand.title)}${d.role==='operator'?` · <a href="#/admin/${token}/demand/${d.sourceDemand.id}">Вернуться к подбору ↗</a>`:''}</div>`:''}<section class="panel compact-panel"><h2>${d.productAvailable?`<a href="#/product/${d.product.id}">${esc(d.product.name)} ↗</a>`:esc(d.product.name)}</h2>${!d.productAvailable?'<p class="muted small">В обращении сохранена карточка на момент отправки. Текущая редакция пока не опубликована.</p>':''}<p>${esc(labels[d.ticket.action])} · ${esc(d.ticket.quantity)} · ${esc(d.ticket.company)}</p>${d.ticket.brief?Object.entries({base:'Аналог',purpose:'Назначение',spec:'Целевые параметры',deadline:'Желаемый срок'}).filter(([k])=>d.ticket.brief[k]).map(([k,v])=>`<p><strong>${v}:</strong> ${esc(d.ticket.brief[k])}</p>`).join(''):''}</section>${d.role==='visitor'?keepLink():''}<div class="conversation-layout"><section><h2>Обсуждение</h2><p id="connection" class="muted small">Ответы обновляются автоматически</p><div id="conversation" aria-live="polite"></div><section class="panel"><form id="reply-form">${area('body','Ваше сообщение')}<button type="submit">Отправить сообщение</button></form><p id="closed-hint" class="muted small"></p></section></section><aside><section class="panel"><h3>Сопровождение</h3><p>Проверьте применимость, права и экономику до промышленного внедрения.</p><div id="life-actions"><div class="actions">${d.role!=='visitor'?'<button class="secondary compact" id="review">Принять в работу</button>':''}</div><form id="finish-ticket"><label>Исход<select name="outcome">${d.role==='visitor'?'<option value="cancelled">Отменить заявку</option>':'<option value="rejected">Отказать</option><option value="success">Успешно завершить</option>'}</select></label>${area('reason','Причина или результат')}<button type="submit">Зафиксировать исход</button></form></div><div id="life-history"></div></section></aside></div><div id="workspace-section">${workspaceMarkup(d)}</div>`);wireCopy();bindWorkspace(d,ticketId,token);let lastVersions=JSON.stringify(d.versions);const load=async()=>{const next=await api('/api/tickets/'+ticketId,token);if(g!==generation)return;d=next;document.querySelector('#ticket-status').textContent=labels[d.ticket.status];stable('#conversation',`<div class="message visitor"><small>Исходный запрос · ${esc(d.ticket.company)}</small>${esc(d.ticket.message)}</div>`+d.messages.map(m=>`<div class="message ${m.role}"><small>${esc(labels[m.role])} · ${new Date(m.createdAt).toLocaleString('ru-RU')}</small>${esc(m.body)}</div>`).join(''));const closed=d.ticket.status==='closed';
+ const events=d.ticket.history||[];const last=events.at(-1);document.querySelector('#life-actions').hidden=closed;document.querySelector('#workspace-section').querySelectorAll('form button[type=submit]').forEach(b=>{if(closed)b.disabled=true;});
+ if(last&&closed)document.querySelector('#ticket-status').textContent=ticketLifecycle.labels[last.outcome];
+ stable('#life-history',events.map(e=>'<p><strong>'+esc(ticketLifecycle.labels[e.outcome])+'</strong> · '+esc(labels[e.role])+' · '+esc(new Date(e.createdAt).toLocaleString('ru-RU'))+'<br>'+esc(e.reason)+'</p>').join(''));
+ document.querySelector('#reply-form button').disabled=closed;document.querySelector('#reply-form textarea').disabled=closed;document.querySelector('#closed-hint').textContent=closed?'Обращение закрыто. История сохранена.':'';if(JSON.stringify(d.versions)!==lastVersions){lastVersions=JSON.stringify(d.versions);notify('Условия обновились. Нажмите «Обновить условия» ниже, чтобы увидеть новую версию.');document.querySelector('#terms-update')?.removeAttribute('hidden');}};form('reply-form',async(b,clientId,f)=>{await api('/api/tickets/'+ticketId+'/messages',token,{...b,clientId});f.reset();await load();});document.querySelector('#review')?.addEventListener('click',async()=>{try{await api('/api/tickets/'+ticketId+'/status',token,{status:'review'});await load();}catch(e){error(e);}});form('finish-ticket',async(b)=>{await api('/api/tickets/'+ticketId+'/status',token,b);await load();});await load();if(g===generation)watch(load);}
+async function route(){clearInterval(poll);const g=++generation;const raw=location.hash.slice(2).split('?')[0],parts=raw.split('/'),view=parts[0]||'';try{if(await demandRoute(view,parts,g))return;if(await publicRoute(view,parts,g))return;if(view==='start'){const saved=state.sellers[0];render(`<div class="eyebrow">Для правообладателей и изготовителей</div><h1>Разработка, которую<br>поймёт заказчик</h1><a class="button secondary" href="#/first-sale">Впервые продаю разработку</a><p>Опишите задачу, которую решает технология, её условия и ограничения. Оператор проверит карточку перед публикацией.</p>${saved?`<div class="notice">У вас уже есть кабинет «${esc(saved.name)}». <a href="#/seller/${saved.id}/${saved.token}"><strong>Продолжить работу ↗</strong></a></div>`:''}<section class="panel narrow jury-fast-box"><div class="eyebrow">Быстрая проверка для жюри</div><h2>Открыть демо-кабинет в 1 нажатие</h2><p class="muted small">Создаст демонстрационный кабинет «Демо-КБ «Орбита-Показ»» и сразу откроет форму карточки, где можно в 1 клик выбрать готовый пресет для заполнения полей.</p><button type="button" id="quick-demo-card">Открыть демо-кабинет →</button></section><section class="panel narrow"><form id="start-form">${field('name','Название организации или участника')}<button type="submit">Создать кабинет вручную →</button></form><p class="muted small">На этом этапе вход осуществляется по личной ссылке, без пароля. Не используйте её на общем устройстве.</p></section>`);
+ document.querySelector('#quick-demo-card')?.addEventListener('click',async ev=>{
+  const b=ev.currentTarget;b.disabled=true;b.textContent='Открываем демо-кабинет…';
+  try{
+   const org='Демо-КБ «Орбита-Показ»';
+   const s=await api('/api/sellers',null,{name:org,clientId:uid()});
+   remember('sellers',{...s,name:org});
+   notify('Демо-кабинет создан. Выберите любой пресет ниже, чтобы заполнить поля карточки.');
+   if(g===generation)location.hash=`/seller/${s.id}/${s.token}`;
+  }catch(e){error(e);b.disabled=false;b.textContent='Открыть демо-кабинет →';}
+ });
+ form('start-form',async(d,clientId)=>{const s=await api('/api/sellers',null,{...d,clientId});remember('sellers',{...s,name:d.name});if(g===generation)location.hash=`/seller/${s.id}/${s.token}`;});return;}
+ if(view==='seller'&&parts[3]!=='ticket'){await sellerView(parts[1],parts[2],g,parts[3]==='edit'?parts[4]:null);return;}
+ if(view==='admin'&&parts.length===2){await operatorView(parts[1],g);return;}
+ if(view==='apply'){await requestView(parts[1],parts[2],g);return;}
+ if(view==='ticket'){await conversation(parts[1],parts[2],'#/requests',g);return;}
+ if(view==='seller'&&parts[3]==='ticket'){await conversation(parts[4],parts[2],`#/seller/${parts[1]}/${parts[2]}`,g);return;}
+ if(view==='admin'&&parts[2]==='ticket'){await conversation(parts[3],parts[1],`#/admin/${parts[1]}`,g);return;}
+ if(view==='requests'){render(`<div class="eyebrow">Кабинет заказчика</div><h1>Мои обращения</h1><p>Здесь сохранены личные ссылки этого браузера. Данные и ответы загружаются с сервера.</p><h2>Задачи на подбор</h2><div id="my-demands"></div><h2>Обсуждение решений</h2><div id="my-tickets"></div><a class="button secondary" href="#/catalog">Подобрать решение →</a>`);const load=async()=>{await demandIndex(g);const rows=await Promise.all(state.tickets.map(async t=>{try{const d=await api('/api/tickets/'+t.id,t.token);return `<a class="ticket" href="#/ticket/${t.id}/${t.token}"><div><span class="tag">${esc(labels[d.ticket.status])}</span><h3>${esc(d.product.name)}</h3><p>${esc(d.ticket.number)} · ${esc(labels[d.ticket.action])}</p></div><span>↗</span></a>`;}catch{return `<div class="notice">Обращение ${esc(t.number||t.id.slice(0,8))} недоступно. Проверьте сохранённую личную ссылку.</div>`;}}));if(g!==generation)return;stable('#my-tickets',rows.join('')||'<div class="empty"><h2>У вас пока нет обращений</h2><p>Откройте карточку решения и выберите способ сотрудничества.</p></div>');};await load();if(g===generation)watch(load);return;}
+ if(view==='account'){render(`<div class="eyebrow">Личное пространство</div><h1>Продолжить работу</h1><div class="grid"><section class="panel"><h2>Продавцу</h2>${state.sellers.map(s=>`<a class="ticket" href="#/seller/${s.id}/${s.token}">${esc(s.name)} ↗</a>`).join('')||'<p>Создайте кабинет, чтобы публиковать решения.</p>'}<a class="button secondary" href="#/start">Новая организация</a></section><section class="panel"><h2>Заказчику</h2><p>Все ваши запросы, ответы и планы внедрения.</p><a class="button" href="#/requests">Мои обращения →</a></section></div><p class="muted">Ссылки на кабинеты хранятся в этом браузере. С другого устройства используйте свою личную ссылку. Оператор входит по отдельной служебной ссылке.</p>`);return;}
+ throw Error('Страница не найдена. Вернитесь в каталог.');}catch(e){if(g===generation){render('<section class="panel"><h1>Не удалось открыть страницу</h1><a class="button secondary" href="#/catalog">Вернуться в каталог</a></section>');error(e);}}}
+window.addEventListener('hashchange',route);updateNav();route();
+
+async function readyOrder(product,demandRef,g) {
+ const offer=product.offers[0];
+ render(`<a href="#/product/${esc(product.id)}">← К карточке</a><h1>Запрос поставки</h1><section class="panel"><h2>${esc(product.name)}</h2><p>${esc(offer.price)}. Срок: ${esc(offer.delivery)}.</p><form id="ready-order">${field('company','Организация')}<label>Количество комплектов<input name="count" type="number" min="1" max="100000" step="1" value="1" required></label>${field('deadline','Желаемая дата поставки','date')}<p id="order-total" role="status"></p>${check('consent','Подтверждаю передачу запроса по указанным условиям. Оплата и подписание договора осуществляются отдельно.')}<button>Подтвердить запрос поставки</button></form><p>Учебное предложение. Срок подтверждает поставщик.</p></section>`);
+ const el=document.querySelector('#ready-order');
+ const update=()=>{const count=el.elements.count.valueAsNumber;document.querySelector('#order-total').textContent=el.elements.count.validity.valid?'Сумма запроса: '+money(count*offer.unitPrice):'Введите целое количество от 1 до 100 000.';};
+ el.oninput=update;update();
+ form('ready-order',async(d,clientId)=>{
+  const count=Number(d.count);
+  const message='Запрос поставки: '+count+' × '+money(offer.unitPrice)+' = '+money(count*offer.unitPrice)+'. Срок по предложению: '+offer.delivery+'. Желаемая дата: '+d.deadline+'.';
+  const t=await api('/api/tickets',null,{productId:product.id,action:'buy',company:d.company,quantity:count+' компл.',message,brief:{deadline:d.deadline},demandRef,consent:d.consent==='on',clientId});
+  remember('tickets',{...t,name:product.name});if(g===generation)location.hash='/ticket/'+t.id+'/'+t.token;
+ });
+}
+</script></body></html>
