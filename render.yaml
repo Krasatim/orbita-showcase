@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: orbita-showcase
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: ORBITA_OWNER_KEY
+        value: orbita-avrora-operator-2026-secure-key
